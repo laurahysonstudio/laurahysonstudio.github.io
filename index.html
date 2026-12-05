@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura Hyson — Multidisciplinary Creative Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* from your Mac font folder — licence to check before going live */
+@font-face { font-family: "Rainy Days"; src: url("assets/fonts/rainydays.ttf"); font-display: block; }
+/* Hero v2 — base: Canva "My Studio – Portfolio v1", page 1
+   1 one-line statement + 3 specialisms (replaces the 10-skill list)
+   2 photobooth: the print flicks through portrait + 3 campaign frames
+   3 "Welcome to my studio" writes itself in (original Canva lettering)
+   4 magazine corner details   5 "View the work" next step
+   All text: Helvetica Neue medium, lowercase · Script: original Canva lettering · Cobalt #233F96 on scanned paper */
+:root {
+  color-scheme: light;
+  --paper: #FBF9F4;
+  --warm: #FBF5EA;  /* paper tint: warm white, lighter than the old ecru */
+  --cobalt: #233F96;   /* the one colour: deep cobalt from the board, 9:1 on the paper */
+  --blue: var(--cobalt);
+  --blue-big: var(--cobalt);
+  --blue-small: var(--cobalt);
+  --ink: var(--cobalt);   /* the script */
+  --cream: #FBF9F4; /* the script where it crosses the photo */
+  --script: var(--ink);   /* colour of "Welcome to my studio" (reads on every frame) */
+  /* primary font, from the Valeria Corner "turning your ideas into visual stories" pin:
+     Helvetica Neue / Neue Haas Grotesk, medium, lowercase. Inter stands in where Helvetica Neue is missing */
+  --sans: "Helvetica Neue", "Neue Haas Grotesk Text", Helvetica, "Inter", Arial, sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: transparent; color: var(--blue); font: 400 17px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+/* Scanned paper: a real-looking sheet (uneven tone, fibres, specks, scanner grain),
+   tiled seamlessly, with the soft edge shading a scanner lid leaves */
+/* real scan: Texturelabs "Paper 241 – bright cold press" (free for commercial use), one full sheet, no tiling */
+/* the scan is a cool white; a soft warm wash multiplied under it makes it a warm white
+   (between the scan and the old ecru) without touching the photos */
+/* the paper sits on the page itself (not the body), with the warm-white tint baked into the scan,
+   so it fills every screen edge to edge; the fallback colour is the scan's own average */
+html { min-height: 100%; background: #EDE6DD url("assets/img/paper-warm.jpg") center top / max(100vw, 1700px, 150vh) auto no-repeat fixed; }
+/* (the warm scanner-lid vignette was removed: it tinted the bottom of the page cream) */
+body { isolation: isolate; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: url("assets/img/paper-cold-press.jpg") center top / max(100vw, 1700px, 150vh) auto no-repeat; mix-blend-mode: multiply; opacity: .8; filter: brightness(1.04) contrast(1.5); /* pushes the scanned tooth so the grain reads clearly */ }
+.frame img { filter: contrast(.93) saturate(.88) brightness(1.02); } /* inkjet print look */
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto auto; padding: clamp(24px, 5.6vw, 76px) max(2.4vw, 16px) clamp(20px, 2.4vw, 32px); }
+
+/* one voice for all hero text: medium weight, lowercase, slightly tight, as the pin */
+.bar, .corners, .intro { text-transform: lowercase; }
+.bar, .corners { font: 500 clamp(13px, 1.25vw, 18px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); }
+.bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 16px; }
+.bar .name { justify-self: start; }
+.bar .role { text-align: center; }
+.bar .menu { justify-self: end; }
+
+/* 2 · Photobooth print */
+.stage { display: grid; place-items: center; padding-block: clamp(24px, 3.5vh, 56px) clamp(36px, 5.5vh, 72px); }
+.photo { position: relative; width: clamp(180px, min(22vw, 36vh), 330px); margin: 0; aspect-ratio: 689 / 900; }
+.frames { position: absolute; inset: 0; z-index: 1; isolation: isolate; } /* the pile stays under the script */
+/* each frame is a printed photo: a cream border with rough, deckled edges (paper layer is filtered, the photo is not) */
+.frame { position: absolute; inset: 0; opacity: 0; padding: var(--pad, 1%); /* barely-there print border, a little different on every print (set in the script) */ rotate: var(--r, 0deg); translate: var(--x, 0) var(--y, 0); }
+.frame::before { content: ""; position: absolute; inset: 0; background: #FDFCF9; /* near-white photo paper, so the edges and the pile don't read yellow */ filter: url(#deckle) drop-shadow(.6px 1px .4px rgb(0 0 0 / .3)) drop-shadow(1.4px 2.2px 1.2px rgb(0 0 0 / .13)); z-index: -1; }
+.frame img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame.on { opacity: 1; }
+/* a couple of blank prints already on the pile, edges peeking out like the reference */
+.sheet { position: absolute; inset: 0; background: #FBFAF6; filter: url(#deckle) drop-shadow(.6px 1px .4px rgb(0 0 0 / .3)) drop-shadow(1.4px 2.2px 1.2px rgb(0 0 0 / .13)); }
+.sheet.a { rotate: 2.2deg; } .sheet.b { rotate: -1.8deg; }
+.flash { display: none; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.flash.go { animation: flash .38s ease-out; }
+@keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+
+/* 3 · Handwriting writes itself in */
+.welcome { position: absolute; left: 50%; top: 60%; width: max-content; translate: -50% 0; rotate: -1deg; /* flatter line */ margin: 0; pointer-events: none; z-index: 2; }
+/* knockout: a cream copy of the script, clipped to the photo, sits exactly over the ink one,
+   so the lettering stays readable on dark frames without a glow */
+.knock { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+.knock .welcome { z-index: auto; }
+/* cream only on dark frames; on light frames (cover, denim) the cobalt reads better. Set per frame with data-ink */
+.photo[data-ink="dark"] .knock .welcome .ink-line { color: #8FA4EA; } /* wax on a dark print catches the light */
+/* the original lettering is used as a mask, so its colour can change */
+.photo { container-type: inline-size; }
+.welcome .ink-line { display: block; font: 400 25cqw/1.2 "Rainy Days", "Bradley Hand", "Bradley Hand", cursive; color: var(--cobalt); white-space: nowrap; text-transform: lowercase; clip-path: inset(0 0 0 0); transform: skewX(9deg); /* stands the letters up a little: Rainy Days leans hard to the right */ }
+
+/* ANALOG TEST: "Welcome to my studio" as cobalt wax crayon on cold-press paper.
+   The original lettering is thickened, given a hand wobble, and broken up by grain,
+   the way wax only catches the peaks of the paper's tooth */
+.welcome { filter: url(#crayon); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 1 · Experience list + next step: same letter and line rhythm as the top bar */
+.intro { color: var(--blue-small); text-align: center; display: grid; justify-items: center; gap: clamp(14px, 1.6vw, 20px); padding-bottom: clamp(24px, 3.5vh, 48px); }
+/* each skill stays whole; the dot trails the item so no line starts with one */
+.skills span { white-space: nowrap; }
+/* separators: a little cobalt crayon dot, drawn with the same wax filter as the script */
+.skills span:not(:last-child)::after { content: ""; display: inline-block; width: .36em; height: .36em; margin: 0 .45em 0 .5em; vertical-align: .18em; border-radius: 48% 55% 50% 45%; background: var(--cobalt); filter: url(#crayon-dot); }
+.skills { margin: 0; max-width: 46ch; color: var(--blue-big); font: 500 clamp(14px, 1.4vw, 20px)/1.45 var(--sans); /* a touch above the top bar: reads as a detail, not a headline */ letter-spacing: -0.01em; text-wrap: balance; }
+.cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 30px; margin-top: 10px; position: relative; border: 0; border-radius: 0; font: 500 clamp(15px, 1.45vw, 20px)/1 var(--sans); /* the one thing to click: a step bigger than the skills */ letter-spacing: -0.01em; transition: background .3s, color .3s; }
+.cta:hover { color: var(--paper); text-decoration: none; }
+/* hand-drawn crayon outline (as the pin): one loose loop that overshoots where it starts */
+.cta .loop { position: absolute; inset: -3px -4px; width: calc(100% + 8px); height: calc(100% + 6px); overflow: visible; pointer-events: none; filter: url(#crayon-line); }
+.cta .loop .line { fill: none; stroke: var(--cobalt); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* hover: shaded in with the side of a crayon, paper tooth showing through */
+.cta .loop .shade { fill: var(--cobalt); opacity: 0; filter: url(#crayon-fill); transition: opacity .25s; }
+.cta:hover .loop .shade, .cta:focus-visible .loop .shade { opacity: 1; }
+.cta { isolation: isolate; } .cta .loop { z-index: -1; }
+.cta span { display: inline-block; transition: translate .3s var(--ease); }
+.cta:hover span { translate: 0 3px; }
+
+/* 4 · Magazine corner details */
+.corners { display: flex; justify-content: space-between; gap: 16px; }
+
+/* small laptop / narrow desktop windows: keep the airy, zoomed-out feel of a big screen
+   (everything scales with the window instead of stopping at a minimum size) */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .photo { width: clamp(150px, min(20vw, 34vh), 330px); }
+  .bar, .corners { font-size: max(11.5px, 1.25vw); }
+  .skills { font-size: max(12px, 1.4vw); }
+  .cta { font-size: max(13px, 1.45vw); min-height: 44px; padding: 0 24px; }
+  .welcome { filter: url(#crayon-sm); }
+}
+@media (max-width: 640px) {
+  .welcome .ink-line { font-size: 17cqw; }   /* the script fits across a phone screen */
+  .welcome { filter: url(#crayon-sm); }
+  .bar { grid-template-columns: auto 1fr auto; gap: 10px; font-size: 11px; }
+  .corners { flex-direction: column; align-items: center; gap: 4px; }
+}
+
+/* Motion (all off under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .photo { animation: rise .9s var(--ease) both; }
+  /* typewriter: each letter lands on its own, at an uneven pace with a pause between words (timings set in the script) */
+  .welcome .ch { opacity: 0; animation: type .12s var(--d) ease-out forwards; /* a soft landing, so it reads as writing, not flicker */ }
+  @keyframes type { to { opacity: 1; } }
+  .intro > * { animation: rise .8s var(--ease) both; }
+  .intro > :nth-child(2) { animation-delay: .1s; } .intro > :nth-child(3) { animation-delay: .2s; }
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+  /* each print simply appears on top of the pile: no slide, no spin */
+  .frame.drop { animation: place .12s ease-out both; }
+  @keyframes place { from { opacity: 0; } }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="crayon-dot" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="6" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="w"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.4 0.6" numOctaves="2" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.3" result="tooth"/>
+    <feComposite in="w" in2="tooth" operator="in"/>
+  </filter>
+  <filter id="crayon-line" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+    <!-- thin dry crayon line: a slight wobble, and the paper tooth breaks it up a little -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="12" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2 0.5" numOctaves="2" seed="9" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.3" result="tooth"/>
+    <feComposite in="wob" in2="tooth" operator="in" result="wax"/>
+    <feComponentTransfer in="wob" result="under"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode in="under"/><feMergeNode in="wax"/></feMerge>
+  </filter>
+  <filter id="crayon-fill" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+    <!-- crayon shading: streaky, with paper showing through, edges a bit rough -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.12" numOctaves="3" seed="14" result="streak"/>
+    <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.95" result="tooth"/>
+    <feComposite in="wob" in2="tooth" operator="in" result="wax"/>
+    <feComponentTransfer in="wob" result="under"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="under"/><feMergeNode in="wax"/></feMerge>
+  </filter>
+  <filter id="deckle" x="-5%" y="-5%" width="110%" height="110%">
+    <!-- torn / deckled paper edge -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="crayon" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+    <!-- dry crayon, as the pin: a slightly fatter, wobbly stroke whose edges the paper tooth nibbles -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feMorphology in="wob" operator="dilate" radius="0.8" result="fat"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1 0.5" numOctaves="2" seed="9" result="grain"/>
+    <feDisplacementMap in="fat" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.35" result="tooth"/>
+    <feComposite in="rough" in2="tooth" operator="in" result="wax"/>
+    <feComponentTransfer in="rough" result="under"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="under"/><feMergeNode in="wax"/></feMerge>
+  </filter>
+  <!-- same crayon, finer: for smaller windows where the script is smaller -->
+  <filter id="crayon-sm" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+    <!-- dry crayon, as the pin: a slightly fatter, wobbly stroke whose edges the paper tooth nibbles -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feMorphology in="wob" operator="dilate" radius="0.35" result="fat"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1 0.5" numOctaves="2" seed="9" result="grain"/>
+    <feDisplacementMap in="fat" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.2 0 0 0 -0.35" result="tooth"/>
+    <feComposite in="rough" in2="tooth" operator="in" result="wax"/>
+    <feComponentTransfer in="rough" result="under"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="under"/><feMergeNode in="wax"/></feMerge>
+  </filter>
+</svg>
+<header class="hero">
+  <nav class="bar" aria-label="Site">
+    <a class="name" href="#">Laura Hyson</a>
+    <span class="role">Multidisciplinary creative designer</span>
+    <a class="menu" href="#contents">Contents</a>
+  </nav>
+
+  <div class="stage">
+    <figure class="photo" data-ink="light" aria-label="Photobooth print: portrait, then Lovall ads and behind-the-scenes photos">
+      <div class="sheet a" aria-hidden="true"></div><div class="sheet b" aria-hidden="true"></div>
+      <div class="frames" id="frames">
+        <div data-ink="light" class="frame on"><img src="assets/img/laura-photobooth.jpg" alt="Laura Hyson, black and white photobooth portrait"></div>
+        <div data-ink="light" class="frame"><img src="assets/img/hero-5-postcard.jpg" alt="Lovall ad designed as a chalet postcard with a handwritten note" loading="lazy"></div>
+        <div data-ink="dark" class="frame"><img src="assets/img/hero-2-chalet.jpg" alt="Lovall AW26 behind the scenes: model in a fur trapper hat on a wooden sled" loading="lazy"></div>
+        <div data-ink="light" class="frame"><img src="assets/img/hero-1-cover.jpg" alt="Lovall ad styled as a magazine cover: model in cream earmuffs, 'The New Season Starts Here'" loading="lazy"></div>
+        <div data-ink="dark" class="frame"><img src="assets/img/hero-4-studio.jpg" alt="Lovall AW26 behind the scenes: model in a burgundy Lovall sweatshirt and fluffy hat" loading="lazy"></div>
+        <div data-ink="dark" class="frame"><img src="assets/img/hero-3-beanie-ad.jpg" alt="Lovall Black Friday ad: close crop of a brown beanie with the sale label" loading="lazy"></div>
+        <div data-ink="dark" class="frame"><img src="assets/img/hero-6-hoodie.jpg" alt="Lovall AW26 behind the scenes: model in a dark Lovall hoodie, arm raised" loading="lazy"></div>
+        <div data-ink="light" class="frame"><img src="assets/img/hero-7-denim.jpg" alt="Lovall ad: split denim, two fits in one pair" loading="lazy"></div>
+      </div>
+      <div class="flash" id="flash"></div>
+      <h1 class="welcome" aria-label="Welcome to my studio"><span class="ink-line" aria-hidden="true">welcome to my studio</span></h1>
+      <div class="knock" aria-hidden="true"><div class="welcome"><span class="ink-line">welcome to my studio</span></div></div>
+    </figure>
+  </div>
+
+  <div class="intro">
+    <p class="skills"><span>Video production</span> <span>Photography</span> <span>Art direction</span> <span>Visual curation</span> <span>Campaign development</span> <span>Paid &amp; organic social</span> <span>Generative AI direction</span></p>
+    <a class="cta" href="#work">View my work <span aria-hidden="true">↓</span><svg class="loop" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="shade" d="M6 7Q60 5 193 5.6L194 49.6Q120 52.8 6.6 51Q5.4 30 6 7Z"/><path class="line" d="M4.6 6.2Q60 3.4 194.2 4.1L195.6 50.6Q120 54.4 5.3 52.4Q3.7 30 4.3 4.6L17 5.4"/></svg></a>
+  </div>
+
+  <div class="corners">
+    <span>UK based</span>
+    <span>Portfolio 2026</span>
+  </div>
+</header>
+
+<script>
+// typewriter for "welcome to my studio": split both copies (ink + knockout) into letters with the same uneven delays
+{
+  const text = 'welcome to my studio';
+  let t = 350, seed = 7;   // starts as the photo lands
+  const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;   // fixed, so every visit types the same rhythm
+  const delays = [...text].map(c => {
+    const d = t;
+    t += c === ' ' ? 110 + rand() * 50           // a short beat between words
+       : 35 + rand() * 30;                        // quick, slightly uneven keys: whole line in ~1.3s
+    return d;
+  });
+  document.querySelectorAll('.welcome .ink-line').forEach(line => {
+    line.innerHTML = [...text].map((c, i) => `<span class="ch" style="--d:${delays[i]}ms">${c === ' ' ? ' ' : c}</span>`).join('');
+  });
+}
+{
+  const frames = [...document.querySelectorAll('#frames .frame')];
+  const flash = document.getElementById('flash');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // portrait holds longest, campaign frames flick past like a photobooth strip
+  // portrait shows ~3.4s (the script finishes writing at ~3.2s), then the work flicks past
+  const holds = [1600, 1300, 1300, 1300, 1300, 1300, 1300, 1300];
+  let i = 0, t;
+  // each new print lands on top of the pile at its own slight angle; the ones under it stay put
+  let z = 1, seed = 11;
+  const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  // every print gets its own hairline border, slightly uneven side to side, like hand-trimmed prints
+  frames.forEach(f => {
+    const side = () => (0.5 + rand() * 1.1).toFixed(2) + '%';
+    f.style.setProperty('--pad', `${side()} ${side()} ${side()} ${side()}`);
+  });
+  frames[0].style.zIndex = z;
+  frames[0].style.setProperty('--r', '-1.2deg');
+  const show = n => {
+    i = n; const f = frames[i];
+    f.style.zIndex = ++z;
+    f.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1 + rand() * 2.5)).toFixed(1) + 'deg');   // alternates, so the pile stays balanced
+    f.style.setProperty('--x', (rand() * 3 - 1.5).toFixed(1) + '%');
+    f.style.setProperty('--y', (rand() * 2 - 1).toFixed(1) + '%');
+    f.classList.remove('drop'); void f.offsetWidth; f.classList.add('on', 'drop');
+    f.parentNode.parentNode.dataset.ink = f.dataset.ink;
+  };
+  // plays once: portrait → work → the portrait lands back on top, then rests there
+  const next = () => { show((i + 1) % frames.length); if (i !== 0) t = setTimeout(next, holds[i]); };
+  if (!still) t = setTimeout(next, holds[0] + 1000);
+}
+</script>
+</body>
+</html>
