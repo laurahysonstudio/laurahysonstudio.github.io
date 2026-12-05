@@ -44,9 +44,8 @@ body { margin: 0; background: transparent; color: var(--blue); font: 400 17px/1.
 html { min-height: 100%; background: #EDE6DD url("assets/img/paper-warm.jpg") center top / max(100vw, 1700px, 150vh) auto no-repeat fixed; }
 /* (the warm scanner-lid vignette was removed: it tinted the bottom of the page cream) */
 body { isolation: isolate; }
-body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+body::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; /* paper grain over the page and type, but under the photos */
   background: url("assets/img/paper-cold-press.jpg") center top / max(100vw, 1700px, 150vh) auto no-repeat; mix-blend-mode: multiply; opacity: .8; filter: brightness(1.04) contrast(1.5); /* pushes the scanned tooth so the grain reads clearly */ }
-.frame img { filter: contrast(.93) saturate(.88) brightness(1.02); } /* inkjet print look */
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -63,7 +62,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 
 /* 2 · Photobooth print */
 .stage { display: grid; place-items: center; padding-block: clamp(24px, 3.5vh, 56px) clamp(36px, 5.5vh, 72px); }
-.photo { position: relative; width: clamp(180px, min(22vw, 36vh), 330px); margin: 0; aspect-ratio: 689 / 900; }
+.photo { position: relative; z-index: 2; /* sits above the paper grain, so the prints stay clean */ width: clamp(180px, min(22vw, 36vh), 330px); margin: 0; aspect-ratio: 689 / 900; }
 .frames { position: absolute; inset: 0; z-index: 1; isolation: isolate; } /* the pile stays under the script */
 /* each frame is a printed photo: a cream border with rough, deckled edges (paper layer is filtered, the photo is not) */
 .frame { position: absolute; inset: 0; opacity: 0; padding: var(--pad, 1%); /* barely-there print border, a little different on every print (set in the script) */ rotate: var(--r, 0deg); translate: var(--x, 0) var(--y, 0); }
