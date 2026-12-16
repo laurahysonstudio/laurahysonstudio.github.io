@@ -376,11 +376,9 @@ html { scroll-behavior: smooth; }
   .hero .intro .skills { max-width: none; font-size: clamp(11.5px, .92vw, 15px); line-height: 1.55; text-align: center; }
   .hero .intro .cta { margin-top: .4vh; min-height: clamp(36px, 5.8vh, 50px); padding: 0 clamp(20px, 1.9vw, 32px); font-size: clamp(13px, 1.15vw, 18px); }
 }
-/* desktop: one sheet of paper behind everything. It scrolls with the page and never lies over the work */
-@media (min-width: 641px) {
-  html { background: #EDE6DD url("assets/img/paper-page.jpg") center top / max(100vw, 1700px) auto repeat; }
-  body::after { display: none; }
-}
+/* every screen: one sheet of paper behind everything. It scrolls with the page and never lies over the work */
+html { background: #EDE6DD url("assets/img/paper-page.jpg") center top / max(100vw, 1700px) auto repeat; }
+body::after { display: none; }
 </style>
 </head>
 <body>
@@ -745,7 +743,7 @@ html { scroll-behavior: smooth; }
 <section class="camps" id="bts" aria-label="Behind the scenes content">
   <article class="camp">
     <h2>behind the scenes content</h2>
-    <p class="camp-line">All of the behind the scenes content here was produced by me.</p>
+    
     <div class="camp-row">
       <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
       <div class="reel" tabindex="0" aria-label="Behind the scenes videos, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/bts/v5.mp4" data-poster="assets/video/bts/posters/v5.jpg?v=4" poster="assets/video/bts/posters/v5.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic courtside club"></video><button class="play" type="button" aria-label="Play mini mic courtside club with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v1.mp4" data-poster="assets/video/bts/posters/v1.jpg?v=4" poster="assets/video/bts/posters/v1.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes on the XR shoot"></video><button class="play" type="button" aria-label="Play behind the scenes on the XR shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v2.mp4" data-poster="assets/video/bts/posters/v2.jpg?v=4" poster="assets/video/bts/posters/v2.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic on set"></video><button class="play" type="button" aria-label="Play mini mic on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v3.mp4" data-poster="assets/video/bts/posters/v3.jpg?v=4" poster="assets/video/bts/posters/v3.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="courtside club, the women on set"></video><button class="play" type="button" aria-label="Play courtside club, the women on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v4.mp4" data-poster="assets/video/bts/posters/v4.jpg?v=4" poster="assets/video/bts/posters/v4.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="e-com shoot behind the scenes"></video><button class="play" type="button" aria-label="Play e-com shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v6.mp4" data-poster="assets/video/bts/posters/v6.jpg?v=4" poster="assets/video/bts/posters/v6.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="studio shoot behind the scenes"></video><button class="play" type="button" aria-label="Play studio shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v7.mp4" data-poster="assets/video/bts/posters/v7.jpg?v=4" poster="assets/video/bts/posters/v7.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes story"></video><button class="play" type="button" aria-label="Play behind the scenes story with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v9.mp4" data-poster="assets/video/bts/posters/v9.jpg?v=4" poster="assets/video/bts/posters/v9.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="brand event"></video><button class="play" type="button" aria-label="Play brand event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
@@ -807,7 +805,7 @@ html { scroll-behavior: smooth; }
         <p>Hi, I'm Laura, creative to the core with 7+ years' experience, bringing brand stories to life through engaging content.</p>
         <p>My experience spans video, photography, creative direction, social, podcasts, design and animation.</p>
         <p>Beyond work, my creativity continues with a niche passion for miniatures, dioramas and homemade gifts.</p>
-        <p>I believe in advocating for change and care about mental health awareness, fundraising for Stride for Palestinians, the MS Society, Mind and Maggie's Manchester.</p>
+        <p>I am also a firm believer in advocating for change and have always had a passion for doing so within my abilities. In recent years, I have completed fundraisers for Medical Aid for Palestinians, MS Society, Mind and Maggie's Manchester.</p>
       </div>
     </div>
   </article>
