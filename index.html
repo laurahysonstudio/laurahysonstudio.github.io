@@ -379,6 +379,8 @@ html { scroll-behavior: smooth; }
 /* every screen: one sheet of paper behind everything. It scrolls with the page and never lies over the work */
 html { background: #EDE6DD url("assets/img/paper-page.jpg") center top / max(100vw, 1700px) auto repeat; }
 body::after { display: none; }
+/* short intro lines under headings: share the words evenly, never one word on its own */
+.camp-line { text-wrap: balance; }
 </style>
 </head>
 <body>
