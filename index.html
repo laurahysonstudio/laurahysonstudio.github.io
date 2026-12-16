@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="assets/img/script-wax.png" media="(max-width: 640px)">
 <style>
 /* from your Mac font folder — licence to check before going live */
 @font-face { font-family: "Rainy Days"; src: url("assets/fonts/rainydays.ttf"); font-display: block; }
@@ -381,6 +382,17 @@ html { background: #EDE6DD url("assets/img/paper-page.jpg") center top / max(100
 body::after { display: none; }
 /* short intro lines under headings: share the words evenly, never one word on its own */
 .camp-line { text-wrap: balance; }
+/* phones: iPhone Safari drops letters when it redraws a filtered word, so the crayon script is a ready-made picture here */
+@media (max-width: 640px) {
+  .hero .welcome { filter: none; }
+  .hero .welcome .ink-line { position: relative; transform: none; clip-path: none; }
+  .hero .welcome .ch { opacity: 0; animation: none; }
+  .hero .welcome .ink-line::after { content: ""; position: absolute; left: 50%; top: 50%; width: 320px; height: 80px; margin: -40px 0 0 -160px; background: url("assets/img/script-ink.png") center / 600px 80px no-repeat; clip-path: inset(0 0 0 0); }
+  .hero .photo[data-ink="dark"] .knock .welcome .ink-line::after { background-image: url("assets/img/script-wax.png"); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .hero .welcome .ink-line::after { animation: write 1.3s .35s linear both; }
+}
 </style>
 </head>
 <body>
