@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Laura Hyson — Multidisciplinary Creative Designer</title>
+<title>Laura Hyson — Multidisciplinary Creative Producer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -99,9 +99,14 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 .intro { color: var(--blue-small); text-align: center; display: grid; justify-items: center; gap: clamp(14px, 1.6vw, 20px); padding-bottom: clamp(24px, 3.5vh, 48px); }
 /* each skill stays whole; the dot trails the item so no line starts with one */
 .skills span { white-space: nowrap; }
+/* impact line: the one sentence to remember, sitting just above the skills */
+.lead { margin: 0; font: 500 clamp(16px, 1.65vw, 23px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); }
 /* separators: a little cobalt crayon dot, drawn with the same wax filter as the script */
 .skills span:not(:last-child)::after { content: ""; display: inline-block; width: .36em; height: .36em; margin: 0 .45em 0 .5em; vertical-align: .18em; border-radius: 48% 55% 50% 45%; background: var(--cobalt); filter: url(#crayon-dot); }
 .skills { margin: 0; max-width: 46ch; color: var(--blue-big); font: 500 clamp(14px, 1.4vw, 20px)/1.45 var(--sans); /* a touch above the top bar: reads as a detail, not a headline */ letter-spacing: -0.01em; text-wrap: balance; }
+.skills { max-width: none; }
+.skills span:not(:last-child)::after { margin: 0 .65em 0 .7em; }
+.skills span.eol::after { display: none; }
 .cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 30px; margin-top: 10px; position: relative; border: 0; border-radius: 0; font: 500 clamp(15px, 1.45vw, 20px)/1 var(--sans); /* the one thing to click: a step bigger than the skills */ letter-spacing: -0.01em; transition: background .3s, color .3s; }
 .cta:hover { color: var(--paper); text-decoration: none; }
 /* hand-drawn crayon outline (as the pin): one loose loop that overshoots where it starts */
@@ -123,6 +128,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
   .photo { width: clamp(150px, min(20vw, 34vh), 330px); }
   .bar, .corners { font-size: max(11.5px, 1.25vw); }
   .skills { font-size: max(12px, 1.4vw); }
+  .lead { font-size: max(14px, 1.65vw); }
   .cta { font-size: max(13px, 1.45vw); min-height: 44px; padding: 0 24px; }
   .welcome { filter: url(#crayon-sm); }
 }
@@ -146,6 +152,208 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
   .frame.drop { animation: place .12s ease-out both; }
   @keyframes place { from { opacity: 0; } }
   @keyframes write { from { clip-path: inset(0 100% 0 0); } }
+}
+
+/* 5 · Selected work: one horizontal row of 9:16 videos. Silent until you press play; only one plays at a time */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.work { position: relative; padding: clamp(40px, 7vw, 100px) 0 clamp(48px, 8vw, 110px); text-transform: lowercase; }
+.work-head { display: flex; justify-content: space-between; align-items: center; padding: 0 max(2.4vw, 16px); }
+.work-head h2 { margin: 0; font: 500 clamp(13px, 1.25vw, 18px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); }
+.arrows { display: flex; gap: 4px; }
+.arrow { appearance: none; border: 0; background: none; color: var(--cobalt); width: 44px; height: 44px; font: 400 clamp(26px, 2.4vw, 34px)/1 var(--sans); cursor: pointer; transition: opacity .2s, translate .25s var(--ease); }
+.arrow:disabled { opacity: .22; cursor: default; }
+.arrow.next:not(:disabled):hover { translate: 4px 0; } .arrow.prev:not(:disabled):hover { translate: -4px 0; }
+.reel { display: flex; gap: clamp(14px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x proximity; padding: 14px max(2.4vw, 16px) 30px; scroll-padding-inline: max(2.4vw, 16px); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.reel::-webkit-scrollbar { display: none; }
+.clip { flex: 0 0 auto; width: clamp(170px, 19vw, 280px); margin: 0; scroll-snap-align: start; position: relative; z-index: 2; /* above the paper grain, like the hero prints */ }
+.print { position: relative; isolation: isolate; aspect-ratio: 9 / 16; padding: 1.4%; }
+.print::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FDFCF9; filter: url(#deckle) drop-shadow(.6px 1px .4px rgb(0 0 0 / .3)) drop-shadow(1.4px 2.2px 1.2px rgb(0 0 0 / .13)); }
+.print video { display: block; width: 100%; height: 100%; object-fit: cover; background: #d9d4cb; }
+.play { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; }
+.play::before { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgb(253 252 249 / .9); transition: opacity .25s, scale .25s var(--ease); }
+.play::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -10px 0 0 -6px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent var(--cobalt); transition: opacity .25s; }
+.play:hover::before { scale: 1.06; }
+.clip.playing .play::before, .clip.playing .play::after { opacity: 0; }
+.snd { position: absolute; right: 8px; top: 8px; padding: 5px 10px; border: 0; border-radius: 999px; background: rgb(253 252 249 / .92); color: var(--cobalt); font: 500 12px/1 var(--sans); text-transform: lowercase; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.clip.playing .snd { opacity: 1; pointer-events: auto; }
+/* scrub bar: appears once a clip has been played, stays while paused so you can go back and forward */
+.print::after { content: ""; position: absolute; left: 1.4%; right: 1.4%; bottom: 1.4%; height: 64px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .25s; background: linear-gradient(to top, rgb(0 0 0 / .28), transparent); }
+.scrub { --p: 0%; position: absolute; left: 12px; right: 12px; bottom: 8px; width: calc(100% - 24px); height: 28px; margin: 0; z-index: 3; opacity: 0; pointer-events: none; transition: opacity .25s; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; touch-action: none; }
+.clip.started .scrub { opacity: 1; pointer-events: auto; }
+.clip.started .print::after { opacity: 1; }
+.scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, #FDFCF9 var(--p), rgb(253 252 249 / .4) var(--p)); }
+.scrub::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(253 252 249 / .4); }
+.scrub::-moz-range-progress { height: 3px; border-radius: 3px; background: #FDFCF9; }
+.scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -5px; border-radius: 50%; border: 0; background: #FDFCF9; box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 1px 3px rgb(0 0 0 / .3); }
+.scrub::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; border: 0; background: #FDFCF9; box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 1px 3px rgb(0 0 0 / .3); }
+.scrub:focus-visible { outline: 2px solid #FDFCF9; outline-offset: 2px; border-radius: 4px; }
+/* brand film: full-bleed 16:9 under the video row */
+.brand { position: relative; padding: 0 0 clamp(48px, 8vw, 110px); text-transform: lowercase; color: var(--blue-small); }
+.brand h2 { margin: clamp(10px, 2vw, 28px) 0 clamp(26px, 3.2vw, 46px); padding: 0 max(2.4vw, 16px); font: 400 clamp(26px, 2.8vw, 42px)/1 "Rainy Days", cursive; letter-spacing: 0; rotate: -1deg; transform-origin: center; transform: skewX(9deg); text-align: center; filter: url(#crayon-sm); /* same wax crayon as the welcome script */ }
+.film { position: relative; z-index: 2; width: 100%; aspect-ratio: 16 / 9; background: #14213f; isolation: isolate; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film .play::before { width: 74px; height: 74px; margin: -37px 0 0 -37px; }
+.film .play::after { margin: -13px 0 0 -8px; border-width: 13px 0 13px 22px; }
+.film.playing .play::before, .film.playing .play::after { opacity: 0; }
+.film .snd { right: 16px; top: 16px; }
+.film.playing .snd { opacity: 1; pointer-events: auto; }
+.film::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .25s; background: linear-gradient(to top, rgb(0 0 0 / .3), transparent); }
+.film.started::after { opacity: 1; }
+.film .scrub { left: max(2.4vw, 16px); right: max(2.4vw, 16px); width: auto; bottom: 14px; }
+.film.started .scrub { opacity: 1; pointer-events: auto; }
+
+.clip figcaption { margin-top: 14px; font: 500 clamp(12px, 1.05vw, 15px)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); }
+.clip figcaption b { font-weight: 500; opacity: .55; margin-right: .7em; }
+@media (max-width: 640px) { .clip { width: 62vw; } }
+/* top performer: script note above video 01; every clip gets the same headroom so the row stays level */
+.clip { padding-top: 40px; align-self: flex-start; }
+.tp { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; font: 400 clamp(16px, 1.45vw, 21px)/1 "Rainy Days", cursive; color: var(--cobalt); rotate: -0.8deg; transform-origin: left bottom; filter: url(#crayon-sm); }
+.tp svg { overflow: visible; width: 32px; height: 32px; margin-bottom: -13px; margin-left: -2px; stroke-width: 1.6; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+/* notes under the row videos: same layout as the facts columns (line, faded heading, text) */
+.clip figcaption:has(.why) { margin-top: clamp(20px, 2.4vw, 34px); border-top: 1px solid; padding-top: 12px; font: 400 clamp(13px, 1.05vw, 15px)/1.5 var(--sans); }
+.clip figcaption:has(.why)::first-line { color: rgb(from var(--blue-small) r g b / .55); font-weight: 500; }
+.why { margin: 6px 0 0; }
+/* layout: title centred above the film, three short columns beneath */
+.brand { display: grid; grid-template-columns: max(2.4vw, 16px) 1fr 1fr 1fr max(2.4vw, 16px); column-gap: clamp(18px, 3vw, 48px); }
+.brand h2 { grid-column: 1 / -1; grid-row: 1; padding: 0; }
+.brand .film { grid-column: 1 / -1; grid-row: 2; }
+.facts { display: contents; }
+.facts div { grid-row: 3; margin-top: clamp(20px, 2.4vw, 34px); border-top: 1px solid; padding-top: 12px; font: 400 clamp(13px, 1.05vw, 15px)/1.5 var(--sans); letter-spacing: -0.01em; }
+.facts div:nth-child(1) { grid-column: 2; } .facts div:nth-child(2) { grid-column: 3; } .facts div:nth-child(3) { grid-column: 4; }
+.facts b { display: block; font-weight: 500; opacity: .55; margin-bottom: 6px; }
+/* graduate film: wide full-bleed, native 2:1 so nothing is cropped */
+.film.wide { aspect-ratio: 2 / 1; background: #000; }
+.brand.grad { padding-top: clamp(24px, 5vw, 70px); }
+.film.wide.sixteen { aspect-ratio: 16 / 9; }
+/* coppafeel: videos and studio shot on row one, stills on row two, on the same three columns as the text */
+.brand.coppa .clip, .brand.coppa .stillp { width: min(100%, 300px); padding-top: 0; margin: 0; justify-self: center; align-self: start; grid-row: 2; }
+.brand.coppa .stillp.sq { grid-row: 3; margin-top: clamp(14px, 2vw, 28px); } .brand.coppa .sq .print { aspect-ratio: 1; }
+.brand.coppa .tall .print { aspect-ratio: 9 / 16; }
+.brand.coppa .c1 { grid-column: 2; } .brand.coppa .c2 { grid-column: 3; } .brand.coppa .c3 { grid-column: 4; }
+.brand.coppa .facts div { grid-row: 4; }
+@media (max-width: 700px) { .brand.coppa .clip, .brand.coppa .stillp { grid-column: 2 !important; grid-row: auto !important; margin-top: 14px; width: min(100%, 320px); } .brand.coppa .facts div { grid-row: auto; } }
+/* more podcast content: three 9:16 clips on the same three columns as the text above */
+.brand.more .clip { grid-row: 2; width: min(100%, 300px); padding-top: 0; margin: 0; justify-self: center; align-self: start; }
+.brand.more .c1 { grid-column: 2; } .brand.more .c2 { grid-column: 3; } .brand.more .c3 { grid-column: 4; }
+.brand.more .five { grid-column: 2 / 5; grid-row: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 22px); }
+.brand.more .five .clip { grid-column: auto; grid-row: auto; width: 100%; max-width: none; }
+@media (max-width: 700px) { .brand.more .five { grid-column: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); } .brand.more .five .clip { grid-column: auto !important; width: 100%; } }
+.brand.more .facts div { grid-column: 2 / 5 !important; grid-row: 3; margin-top: clamp(28px, 3.4vw, 48px); }
+@media (min-width: 1100px) { .brand.more .facts div { column-count: 2; column-gap: clamp(18px, 3vw, 48px); } .brand.more .facts b { column-span: all; } }
+@media (max-width: 700px) { .brand.more .clip { grid-column: 2 !important; grid-row: auto; width: min(100%, 320px); } .brand.more .facts div { grid-column: 2 !important; grid-row: auto; } }
+@media (max-width: 700px) { .brand { grid-template-columns: 16px 1fr 16px; } .facts div { grid-column: 2 !important; grid-row: auto; } .brand .film, .brand h2 { grid-column: 1 / -1; } }
+
+/* campaign section: staggered prints, three short columns */
+.campaign { position: relative; padding: 0 max(2.4vw, 16px) clamp(48px, 8vw, 110px); text-transform: lowercase; color: var(--blue-small); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(14px, 2vw, 28px); }
+.campaign h2 { grid-column: 1 / -1; margin: clamp(10px, 2vw, 28px) 0 clamp(26px, 3.2vw, 46px); font: 400 clamp(26px, 2.8vw, 42px)/1 "Rainy Days", cursive; letter-spacing: 0; rotate: -1deg; transform: skewX(9deg); text-align: center; filter: url(#crayon-sm); }
+.campaign .clip { width: auto; padding-top: 0; margin: 0; align-self: start; }
+.campaign .c1 { grid-column: 2 / 6; } .campaign .c2 { grid-column: 6 / 9; margin-top: clamp(40px, 7vw, 110px); } .campaign .c3 { grid-column: 9 / 12; margin-top: clamp(14px, 2.4vw, 36px); }
+.campaign .cfacts { grid-column: 2 / 12; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(18px, 3vw, 48px); margin-top: clamp(28px, 4vw, 56px); }
+.campaign .cfacts div { border-top: 1px solid; padding-top: 12px; font: 400 clamp(13px, 1.05vw, 15px)/1.5 var(--sans); letter-spacing: -0.01em; }
+.campaign .cfacts b { display: block; font-weight: 500; opacity: .55; margin-bottom: 6px; }
+@media (max-width: 700px) { .campaign { grid-template-columns: 1fr; row-gap: 28px; } .campaign .clip, .campaign .c1, .campaign .c2, .campaign .c3, .campaign .cfacts { grid-column: 1; margin-top: 0; } .campaign .cfacts { grid-template-columns: 1fr; row-gap: 20px; } }
+
+/* contents menu: a small paper slip under the top bar */
+.contents { position: fixed; z-index: 50; right: max(2.4vw, 16px); top: clamp(72px, 8.6vw, 118px); display: grid; gap: 2px; min-width: 210px; padding: 10px 6px; background: #FDFCF9; text-transform: lowercase; font: 500 clamp(13px, 1.25vw, 17px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); rotate: .8deg; filter: drop-shadow(.6px 1px .4px rgb(0 0 0 / .25)) drop-shadow(2px 4px 5px rgb(0 0 0 / .12)); }
+.contents[hidden] { display: none; }
+.contents a { padding: 9px 12px; border-radius: 4px; text-decoration: none; display: flex; justify-content: space-between; gap: 18px; }
+.contents a:hover, .contents a:focus-visible { background: rgb(35 63 150 / .08); text-decoration: none; }
+.contents a span { opacity: .5; font-weight: 400; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.campaign .cfacts { display: flex; justify-content: center; }
+.campaign .cfacts .wlink { border: 0; }
+
+/* campaigns: one simple template, repeated: title, one line, main film, a row of pieces, three facts */
+.camps { padding: clamp(40px, 7vw, 100px) max(2.4vw, 16px) clamp(40px, 6vw, 90px); text-transform: lowercase; color: var(--blue-small); }
+.camp { margin-bottom: clamp(70px, 10vw, 150px); }
+.camp h2 { margin: 0 0 8px; text-align: center; font: 400 clamp(30px, 4vw, 58px)/1 "Rainy Days", cursive; rotate: -1deg; transform: skewX(9deg); filter: url(#crayon-sm); color: var(--cobalt); }
+.about-me { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 64px); align-items: center; max-width: 960px; margin: clamp(16px, 2.5vw, 32px) auto 0; font: 500 clamp(15px, 1.35vw, 19px)/1.55 var(--sans); letter-spacing: -0.01em; color: var(--blue-big); }
+.about-me img { display: block; width: 100%; height: auto; }
+.about-print { position: relative; margin: 0; rotate: -1.6deg; }
+.about-print .sheet.a { rotate: 3deg; } .about-print .sheet.b { rotate: -2.2deg; }
+.about-print .top { position: relative; isolation: isolate; padding: 4% 4% 12%; }
+.about-print .top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FDFCF9; filter: url(#deckle) drop-shadow(.6px 1px .4px rgb(0 0 0 / .3)) drop-shadow(1.4px 2.2px 1.2px rgb(0 0 0 / .13)); }
+.about-me p { margin: 0 0 1em; } .about-me p:last-child { margin: 0; }
+.about-me { grid-template-columns: minmax(0, 270px) minmax(0, 440px); justify-content: center; gap: clamp(32px, 6vw, 88px); margin-top: clamp(28px, 3.5vw, 48px); line-height: 1.7; font-size: clamp(14px, 1.2vw, 17px); }
+.about-me p { margin-bottom: 1.4em; text-wrap: pretty; }
+@media (max-width: 640px) { .about-me { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 36px; } .about-print { width: min(70%, 260px); justify-self: center; } }
+.camps, main > section, body > section { overflow-x: clip; } /* tilted headings must not let phones scroll sideways */
+.camp-line { margin: 0 0 clamp(22px, 3vw, 40px); text-align: center; font: 500 clamp(13px, 1.25vw, 18px)/1.3 var(--sans); letter-spacing: -0.01em; opacity: .8; }
+.camp-film .clip { width: 100%; padding-top: 0; margin: 0; } .camp-film .print { aspect-ratio: 16 / 9; padding: 0; } .camp-film .print::before { display: none; }
+.camp-row { margin: clamp(22px, 3vw, 40px) calc(-1 * max(2.4vw, 16px)) 0; } .camp-row .arrows { justify-content: flex-end; padding: 0 max(2.4vw, 16px); }
+.stillp { flex: 0 0 auto; width: clamp(170px, 19vw, 280px); margin: 0; padding-top: 40px; position: relative; z-index: 2; align-self: flex-start; }
+.stillp .print { aspect-ratio: 4 / 5; } .stillp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.camp .cfacts { display: grid; grid-template-columns: 1fr 2fr; column-gap: clamp(18px, 3vw, 48px); max-width: 1100px; margin: clamp(20px, 3vw, 36px) auto 0; }
+.camp .cfacts div { border-top: 1px solid; padding-top: 12px; font: 400 clamp(13px, 1.05vw, 15px)/1.5 var(--sans); letter-spacing: -0.01em; } .camp .cfacts b { display: block; font-weight: 500; opacity: .55; margin-bottom: 6px; }
+.grids { display: grid; grid-template-columns: 476fr 449.5fr; gap: clamp(12px, 3vw, 48px); max-width: 960px; margin: 0 auto; } .grids figure { margin: 0; } .grids img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; } .grids figure:first-child img { aspect-ratio: 1080 / 2270; } .grids figure:last-child img { aspect-ratio: 2150 / 4785; } .grids figcaption { margin-top: 10px; text-align: center; font: 500 clamp(13px, 1.05vw, 15px)/1 var(--sans); }
+#curation, #olivias { padding-top: 0; }
+#contact { padding-top: 0; }
+.reach { list-style: none; margin: 0 auto; padding: clamp(18px, 2.6vw, 32px) 0 0; max-width: 960px; border-top: 1px solid rgba(35, 63, 150, .35); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(28px, 5vw, 72px); font: 500 clamp(15px, 1.5vw, 21px)/1.3 var(--sans); }
+.reach a { color: var(--cobalt); text-underline-offset: 4px; } .reach { align-items: center; } .reach a.cta { margin: 0; text-decoration: none; font-size: inherit; } .reach a.cta:hover { color: var(--paper); } #bts { padding-top: 0; } #bts h2 { margin-bottom: clamp(14px, 2vw, 28px); } #bts .camp-row { margin-top: 0; margin-bottom: clamp(18px, 3vw, 44px); } .mood { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); grid-template-areas: "a a b c" "a a d e" "f g h h" "i j h h" "k l m n" "o p q r"; aspect-ratio: 8 / 15; gap: 3px; max-width: 960px; margin: 0 auto; } .mood img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; } @media (max-width: 700px) { .mood { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-template-areas: none; aspect-ratio: auto; } .mood img { grid-area: auto !important; height: auto; aspect-ratio: 4 / 5; } .mood img:first-child, .mood img:nth-child(8) { grid-column: 1 / -1; } } #olivias figcaption { margin-top: clamp(14px, 1.6vw, 22px); border-top: 1px solid; padding-top: 12px; font: 400 clamp(13px, 1.05vw, 15px)/1.5 var(--sans); } #olivias .tp { top: 8px; } #olivias h2 { margin-bottom: clamp(14px, 2vw, 28px); } .camp .cfacts.one { grid-template-columns: 1fr; max-width: 960px; }
+.camp-more { display: block; width: max-content; margin: 24px auto 0; font: 500 clamp(13px, 1.1vw, 16px)/1 var(--sans); }
+@media (max-width: 700px) { .camp .cfacts { grid-template-columns: 1fr; row-gap: 16px; } }
+/* phones: same arrangement as desktop, just smaller */
+@media (max-width: 700px) {
+  .clip { width: 40vw; }
+  .reel { gap: 12px; }
+  .play::before, .play::after { scale: .72; }
+  .brand.coppa { grid-template-columns: 16px repeat(3, minmax(0, 1fr)) 16px; column-gap: 8px; }
+  .brand.coppa .clip, .brand.coppa .stillp { width: 100%; grid-row: 2 !important; margin: 0; }
+  .brand.coppa .stillp.sq { grid-row: 3 !important; margin-top: 8px; }
+  .brand.coppa .c1 { grid-column: 2 !important; } .brand.coppa .c2 { grid-column: 3 !important; } .brand.coppa .c3 { grid-column: 4 !important; }
+  .brand.coppa .facts div, .brand.coppa .facts div { grid-column: 2 / 5 !important; }
+  .brand.more .five { grid-column: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mood { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); grid-template-areas: "a a b c" "a a d e" "f g h h" "i j h h" "k l m n" "o p q r"; aspect-ratio: 8 / 15; gap: 3px; }
+  .mood img { grid-area: var(--area) !important; aspect-ratio: auto !important; width: 100%; height: 100%; }
+}
+/* phones: header, film width, buttons and section rhythm */
+@media (max-width: 640px) {
+  .bar { font-size: 9.5px; gap: 8px; }
+  .intro { gap: 20px; }
+  .lead { font-size: 13px; line-height: 1.5; }
+  .lead .l2 { display: block; }
+  /* film-poster billing block: three tight lines, tall slim lettering, wider than the tagline */
+  .skills { width: 100%; font-size: 13px; line-height: 1.75; }
+  .skills br { display: none; }
+  .skills span:not(:last-child)::after { margin: 0 .5em 0 .55em; }
+  .skills span.eol::after { display: inline-block; }
+  .skills span:nth-of-type(3)::after, .skills span:nth-of-type(5)::after { content: "\A"; white-space: pre; display: inline; width: auto; height: auto; margin: 0; background: none; filter: none; }
+  .cta, .reach a.cta { font-size: 12.5px; min-height: 40px; padding: 0 22px; }
+  .corners { flex-direction: row; justify-content: space-between; align-items: center; }
+  #keep-on .film { width: auto; margin: 0 16px; }
+  .brand { padding-bottom: 40px; }
+  .brand.grad { padding-top: 10px; }
+  .camps { padding-top: 22px; padding-bottom: 22px; }
+  .camps .reel { padding-bottom: 14px; }
+  .camp + .camp { margin-top: 44px; }
+  #olivias { padding-bottom: 0; } #olivias .reel { padding-bottom: 0; } #about { padding-top: 0; } #about .camp { margin-bottom: 0; }
+}
+/* phones: words tucked behind a tap, so the pictures lead */
+.more-btn { display: none; }
+@media (max-width: 640px) {
+  .photo { width: 146px; }
+  .welcome .ink-line { font-size: 15cqw; }
+  .more-btn { display: block; width: max-content; margin: 14px auto 0; padding: 8px 6px; border: 0; background: none; cursor: pointer; font: 500 12.5px/1 var(--sans); text-transform: lowercase; color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+  .brand .more-btn { grid-column: 1 / -1; justify-self: center; }
+  .clip .more-btn { margin: 8px 0 0; padding-left: 0; }
+  .more-btn + .shut { display: none !important; }
+  .about-me .more-btn { margin-top: -6px; }
+  #contact { padding-top: 46px; }
+}
+/* phones: opening screen as one centred poster, spare space around the whole group */
+@media (max-width: 640px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero .photo { width: 164px; }
+  .hero .welcome .ink-line { font-size: 13cqw; }
+  .hero .stage { margin-top: auto; padding-block: 0; justify-items: center; }
+  .hero .intro { margin-top: 40px; margin-bottom: auto; padding-bottom: 0; gap: 16px; text-align: center; justify-items: center; }
+  .hero .intro .lead { font-size: 14px; }
+  .hero .intro .skills { font-size: 10.5px; line-height: 1.9; text-align: center; opacity: .68; }
+  .hero .intro .skills::before { content: ""; display: block; width: 28px; margin: 0 auto 14px; border-top: 1px solid currentColor; }
+  .hero .intro .skills span:not(:last-child)::after { margin: 0 .55em 0 .6em; width: .26em; height: .26em; vertical-align: .22em; }
+  .hero .intro .skills span:nth-of-type(3)::after, .hero .intro .skills span:nth-of-type(5)::after { margin: 0; }
+  .hero .intro .cta { margin-top: 18px; min-height: 36px; padding: 0 20px; font-size: 11.5px; }
 }
 </style>
 </head>
@@ -212,9 +420,24 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 <header class="hero">
   <nav class="bar" aria-label="Site">
     <a class="name" href="#">Laura Hyson</a>
-    <span class="role">Multidisciplinary creative designer</span>
-    <a class="menu" href="#contents">Contents</a>
+    <span class="role">Multidisciplinary creative producer</span>
+    <a class="menu" href="#contents" id="menu-btn" aria-expanded="false" aria-controls="contents">Contents</a>
   </nav>
+  <div class="contents" id="contents" hidden>
+    <a href="#work">selected work</a>
+    <a href="#brand">highest performing ad</a>
+    <a href="#campaigns">campaigns</a>
+    <a href="#coppafeel">coppafeel! partnership</a>
+    <a href="#podcast">podcast</a>
+    <a href="#more-podcast">more podcast content</a>
+    <a href="#bts">behind the scenes</a>
+    <a href="#curation">instagram curation</a>
+    <a href="#olivias">more olivia's content</a>
+    <a href="#graduate-film">graduate film</a>
+    <a href="#keep-on">keep on keeping on</a>
+    <a href="#about">about me</a>
+    <a href="#contact">contact</a>
+  </div>
 
   <div class="stage">
     <figure class="photo" data-ink="light" aria-label="Photobooth print: portrait, then Lovall ads and behind-the-scenes photos">
@@ -236,7 +459,8 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
   </div>
 
   <div class="intro">
-    <p class="skills"><span>Video production</span> <span>Photography</span> <span>Art direction</span> <span>Visual curation</span> <span>Campaign development</span> <span>Paid &amp; organic social</span> <span>Generative AI direction</span></p>
+    <p class="lead">a digital storyteller, <span class="l2">stopping the scroll since 2019.</span></p>
+    <p class="skills"><span>Video production</span> <span>Photography</span> <span>Creative direction</span> <span class="eol">Paid &amp; organic social</span><br> <span>Campaign development</span> <span>Visual curation</span> <span>Digital storytelling</span></p>
     <a class="cta" href="#work">View my work <span aria-hidden="true">↓</span><svg class="loop" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="shade" d="M6 7Q60 5 193 5.6L194 49.6Q120 52.8 6.6 51Q5.4 30 6 7Z"/><path class="line" d="M4.6 6.2Q60 3.4 194.2 4.1L195.6 50.6Q120 54.4 5.3 52.4Q3.7 30 4.3 4.6L17 5.4"/></svg></a>
   </div>
 
@@ -245,6 +469,377 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
     <span>Portfolio 2026</span>
   </div>
 </header>
+
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-head">
+    <h2 id="work-title">selected work</h2>
+    <div class="arrows">
+      <button class="arrow prev" type="button" aria-label="Previous videos" disabled>←</button>
+      <button class="arrow next" type="button" aria-label="Next videos">→</button>
+    </div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Video work, scroll sideways">
+      <figure class="clip">
+        <span class="tp">high performing ad <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 15C24 10 32 30 -9 33M-2 27l-8 6 8 5"/></svg></span>
+        <div class="print">
+          <video data-start="4.82" data-src="assets/video/first-row/f00.mp4" data-poster="assets/video/first-row/posters/f00.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 01"></video>
+          <button class="play" type="button" aria-label="Play video 01 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+        <figcaption>high performing ad<p class="why">why it worked: movement from the first frame and visible inclusivity. our second highest return on ad spend in 4 years.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f02.mp4" data-poster="assets/video/first-row/posters/f02.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 02"></video>
+          <button class="play" type="button" aria-label="Play video 02 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f05.mp4" data-poster="assets/video/first-row/posters/f05.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 03"></video>
+          <button class="play" type="button" aria-label="Play video 03 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f14.mp4" data-poster="assets/video/first-row/posters/f14.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 04"></video>
+          <button class="play" type="button" aria-label="Play video 04 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f12.mp4" data-poster="assets/video/first-row/posters/f12.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 05"></video>
+          <button class="play" type="button" aria-label="Play video 05 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f04.mp4" data-poster="assets/video/first-row/posters/f04.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 06"></video>
+          <button class="play" type="button" aria-label="Play video 06 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f09.mp4" data-poster="assets/video/first-row/posters/f09.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 07"></video>
+          <button class="play" type="button" aria-label="Play video 07 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f01.mp4" data-poster="assets/video/first-row/posters/f01.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 08"></video>
+          <button class="play" type="button" aria-label="Play video 08 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+        <figcaption>highest performing<br>AI-driven ad<p class="why">we a/b tested AI against filmed video. this was our first AI ad to perform notably higher.</p></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f15.mp4" data-poster="assets/video/first-row/posters/f15.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 09"></video>
+          <button class="play" type="button" aria-label="Play video 09 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f06.mp4" data-poster="assets/video/first-row/posters/f06.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 10"></video>
+          <button class="play" type="button" aria-label="Play video 10 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f11.mp4" data-poster="assets/video/first-row/posters/f11.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 11"></video>
+          <button class="play" type="button" aria-label="Play video 11 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f07.mp4" data-poster="assets/video/first-row/posters/f07.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 12"></video>
+          <button class="play" type="button" aria-label="Play video 12 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f03.mp4" data-poster="assets/video/first-row/posters/f03.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 13"></video>
+          <button class="play" type="button" aria-label="Play video 13 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f10.mp4" data-poster="assets/video/first-row/posters/f10.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 14"></video>
+          <button class="play" type="button" aria-label="Play video 14 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f13.mp4" data-poster="assets/video/first-row/posters/f13.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 15"></video>
+          <button class="play" type="button" aria-label="Play video 15 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+      <figure class="clip">
+        <div class="print">
+          <video data-src="assets/video/first-row/f08.mp4" data-poster="assets/video/first-row/posters/f08.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 16"></video>
+          <button class="play" type="button" aria-label="Play video 16 with sound"></button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+        </div>
+      </figure>
+  </div>
+</section>
+
+<section class="brand" id="brand" aria-labelledby="brand-title">
+  <h2 id="brand-title">Highest Performing Ad for lovall</h2>
+  <div class="film" id="film">
+    <video data-src="assets/video/brand-recognition.mp4" data-poster="assets/video/posters/brand.jpg?v=2" poster="assets/video/posters/brand.jpg?v=2" preload="none" playsinline disablepictureinpicture aria-label="Highest performing ad for lovall"></video>
+    <button class="play" type="button" aria-label="Play the highest performing ad for lovall with sound"></button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+  </div>
+  <div class="facts">
+    <div><b>my part</b>animation, editing and filming, shared with another videographer in my team.</div>
+    <div><b>the brief</b>Made in collaboration with the paid team to showcase the evolution of the brand and to tell a story of Lovall, the brand for all women.</div>
+    <div><b>the result</b>the highest return on ad spend we have ever had.</div>
+  </div>
+</section>
+
+<section class="camps" id="campaigns" aria-label="Campaigns">
+  <span id="campaigns-top"></span>
+  <article class="camp" id="winter" aria-labelledby="winter-title">
+    <h2 id="winter-title">Winter Uniform</h2>
+    <p class="camp-line">the pieces women reach for every winter day, shot in a lodge and on a mountain.</p>
+    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/winter/f1.mp4" data-poster="assets/video/winter/posters/f1.jpg?v=2" poster="assets/video/winter/posters/f1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="winter uniform campaign video"></video><button class="play" type="button" aria-label="Play winter uniform campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    <div class="camp-row">
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
+      <div class="reel" tabindex="0" aria-label="Winter Uniform: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/winter/w12.mp4" data-poster="assets/video/winter/posters/w12.jpg" poster="assets/video/winter/posters/w12.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="gondola ad"></video><button class="play" type="button" aria-label="Play gondola ad with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w11.mp4" data-poster="assets/video/winter/posters/w11.jpg" poster="assets/video/winter/posters/w11.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="snow angel ad"></video><button class="play" type="button" aria-label="Play snow angel ad with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w1.mp4" data-poster="assets/video/winter/posters/w1.jpg" poster="assets/video/winter/posters/w1.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="winter teaser"></video><button class="play" type="button" aria-label="Play winter teaser with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w10.mp4" data-poster="assets/video/winter/posters/w10.jpg" poster="assets/video/winter/posters/w10.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="ecom winter tease"></video><button class="play" type="button" aria-label="Play ecom winter tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w2.mp4" data-poster="assets/video/winter/posters/w2.jpg" poster="assets/video/winter/posters/w2.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="knitwear video"></video><button class="play" type="button" aria-label="Play knitwear video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="stillp"><div class="print"><img src="assets/winter/mag-1.jpg" alt="Magazine cover ad" loading="lazy"></div></figure></div>
+    </div>
+    <div class="cfacts"><div><b>the brief</b>Show that Lovall does winter best, championing the essentials that carry you through the colder months. We called it Winter Uniform.</div><div><b>my part</b>I helped shape the concept, directed the studio team on an XR snow set (the Alps were out of budget) and shaped the story in the edit. I also developed extra ad concepts, including AI-led ones to A/B test on paid social.</div></div>
+  </article>
+  <article class="camp" id="summer" aria-labelledby="summer-title">
+    <h2 id="summer-title">Summer Campaign</h2>
+    <p class="camp-line">summer sale, denim edition and easy everyday styling.</p>
+    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/summer/s1.mp4" data-poster="assets/video/summer/posters/s1.jpg?v=2" poster="assets/video/summer/posters/s1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer campaign video"></video><button class="play" type="button" aria-label="Play summer campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    <div class="camp-row">
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
+      <div class="reel" tabindex="0" aria-label="Summer Campaign: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/first-row/f05.mp4" data-poster="assets/video/summer/posters/tease.jpg" poster="assets/video/summer/posters/tease.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="the modern minimalist tease"></video><button class="play" type="button" aria-label="Play the modern minimalist tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s2.mp4" data-poster="assets/video/summer/posters/s2.jpg?v=2" poster="assets/video/summer/posters/s2.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer sale now live"></video><button class="play" type="button" aria-label="Play summer sale now live with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s3.mp4" data-poster="assets/video/summer/posters/s3.jpg?v=2" poster="assets/video/summer/posters/s3.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer sale tease"></video><button class="play" type="button" aria-label="Play summer sale tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s4.mp4" data-poster="assets/video/summer/posters/s4.jpg?v=2" poster="assets/video/summer/posters/s4.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="best sellers in the sale"></video><button class="play" type="button" aria-label="Play best sellers in the sale with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s5.mp4" data-poster="assets/video/summer/posters/s5.jpg?v=2" poster="assets/video/summer/posters/s5.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="denim summer style"></video><button class="play" type="button" aria-label="Play denim summer style with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    </div>
+    <div class="cfacts"><div><b>the brief</b>Bring our new denim launch, The Modern Minimalist, together with the summer sale, using paper assets in analogue-style short videos.</div><div><b>my part</b>I made sure the two looked connected, with carefully chosen colours across the design assets, and created teaser videos for both.</div></div>
+  </article>
+  <article class="camp" id="blackfriday" aria-labelledby="blackfriday-title">
+    <h2 id="blackfriday-title">Black Friday</h2>
+    <p class="camp-line">a darker campaign: teasers, a launch and the discount reveals.</p>
+    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf1.mp4" data-poster="assets/video/blackfriday/posters/bf1.jpg" poster="assets/video/blackfriday/posters/bf1.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday campaign video"></video><button class="play" type="button" aria-label="Play black friday campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    <div class="camp-row">
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
+      <div class="reel" tabindex="0" aria-label="Black Friday: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf2.mp4" data-poster="assets/video/blackfriday/posters/bf2.jpg" poster="assets/video/blackfriday/posters/bf2.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday launch"></video><button class="play" type="button" aria-label="Play black friday launch with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf3.mp4" data-poster="assets/video/blackfriday/posters/bf3.jpg" poster="assets/video/blackfriday/posters/bf3.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday grid tease"></video><button class="play" type="button" aria-label="Play black friday grid tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf4.mp4" data-poster="assets/video/blackfriday/posters/bf4.jpg" poster="assets/video/blackfriday/posters/bf4.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="discount reveal"></video><button class="play" type="button" aria-label="Play discount reveal with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf5.mp4" data-poster="assets/video/blackfriday/posters/bf5.jpg" poster="assets/video/blackfriday/posters/bf5.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="rip time reveal"></video><button class="play" type="button" aria-label="Play rip time reveal with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    </div>
+    <div class="cfacts"><div><b>the brief</b>Darker photography for the Black Friday teasers, then newer e-com content at launch, with paper assets revealing the discounts and date.</div><div><b>my part</b>I researched asset templates, created short-form animated videos and edited together the main campaign video.</div></div>
+  </article>
+</section>
+
+<section class="brand grad coppa" id="coppafeel" aria-labelledby="coppa-title">
+  <h2 id="coppa-title">Olivia's x CoppaFeel!</h2>
+  <figure class="clip c1"><div class="print"><video data-src="assets/coppafeel/body-check.mp4" data-poster="assets/coppafeel/body-check.jpg" poster="assets/coppafeel/body-check.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="the check your body video"></video><button class="play" type="button" aria-label="Play the check your body video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="stillp tall c2"><div class="print"><img src="assets/coppafeel/studio.jpg" alt="Behind the scenes: lights and camera set up in front of the pink studio wall" loading="lazy"></div></figure>
+  <figure class="clip c3"><div class="print"><video data-src="assets/coppafeel/london-visit.mp4" data-poster="assets/coppafeel/london-visit.jpg?v=2" poster="assets/coppafeel/london-visit.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="our visit to CoppaFeel in London"></video><button class="play" type="button" aria-label="Play our visit to CoppaFeel in London with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="stillp sq c1"><div class="print"><img src="assets/coppafeel/boob-talk.jpg" alt="Boob Talk, in partnership with Olivia's and CoppaFeel!" loading="lazy"></div></figure>
+  <figure class="stillp sq c2"><div class="print"><img src="assets/coppafeel/torso.jpg" alt="Torso ornament against the pink wall" loading="lazy"></div></figure>
+  <figure class="stillp sq c3"><div class="print"><img src="assets/coppafeel/chair.jpg" alt="Armchair and side tables against the pink wall" loading="lazy"></div></figure>
+  <div class="facts">
+    <div><b>the brief</b>a year-long partnership between Olivia's and CoppaFeel!, to help ensure breast cancer is diagnosed early, with £5 donated for every item sold from the exclusive collection.</div>
+    <div><b>my part</b>I helped shape the initial concept: how we could partner with CoppaFeel! and create content around advocacy and awareness.</div>
+    <div><b>my ownership</b>I took ownership of the content, with CoppaFeel! pieces every month, consistent across brand channels.<br><br>We painted part of the studio pink as a backdrop, and used a best-selling ornament in a piece about checking your body.</div>
+  </div>
+</section>
+
+<section class="brand grad" id="podcast" aria-labelledby="pod-title">
+  <h2 id="pod-title">Olivia Bowen Podcast</h2>
+  <div class="film wide sixteen">
+    <video data-src="assets/video/olivia-bowen-interview.mp4" data-poster="assets/video/posters/olivia.jpg" poster="assets/video/posters/olivia.jpg" preload="none" playsinline disablepictureinpicture aria-label="Olivia Bowen podcast interview, filmed and edited by me"></video>
+    <button class="play" type="button" aria-label="Play the Olivia Bowen podcast interview with sound"></button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+  </div>
+  <div class="facts">
+    <div><b>my part</b>I set up, put Olivia at ease, recorded audio and video, edited the long and short versions and animated the branded intro.</div>
+    <div><b>the brief</b>Creating relatable content with a well-known content creator, to resonate with our Lovall audience.</div>
+    <div><b>the result</b>Of the podcasts we produced, the social versions of this video led to new customer engagement and higher organic performance.</div>
+  </div>
+</section>
+
+<section class="brand grad more" id="more-podcast" aria-labelledby="more-pod-title">
+  <h2 id="more-pod-title">More Podcast Content</h2>
+  <div class="five">
+  <figure class="clip c1"><div class="print"><video data-src="assets/video/podcast/p1.mp4" data-poster="assets/video/podcast/posters/p1.jpg?v=2" poster="assets/video/podcast/posters/p1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short one"></video><button class="play" type="button" aria-label="Play podcast short one with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c2"><div class="print"><video data-src="assets/video/podcast/p2.mp4" data-poster="assets/video/podcast/posters/p2.jpg?v=3" poster="assets/video/podcast/posters/p2.jpg?v=3" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short two"></video><button class="play" type="button" aria-label="Play podcast short two with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c3"><div class="print"><video data-src="assets/video/podcast/p3.mp4" data-poster="assets/video/podcast/posters/p3.jpg?v=2" poster="assets/video/podcast/posters/p3.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short three"></video><button class="play" type="button" aria-label="Play podcast short three with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c4"><div class="print"><video data-src="assets/video/podcast/p4.mp4" data-poster="assets/video/podcast/posters/p4.jpg" poster="assets/video/podcast/posters/p4.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="winter leggings podcast clip"></video><button class="play" type="button" aria-label="Play winter leggings podcast clip with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c5"><div class="print"><video data-src="assets/video/podcast/p5.mp4" data-poster="assets/video/podcast/posters/p5.jpg?v=2" poster="assets/video/podcast/posters/p5.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast clip on AI"></video><button class="play" type="button" aria-label="Play podcast clip on AI with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  </div>
+  <div class="facts">
+    <div><b>ownership</b>I took ownership of our trial of podcast content for Lovall. I managed the equipment budget, helped set up the studio, shaped ideas, helped teammates feel comfortable on the mic, edited long and short videos and designed the title screen. We also travelled to meet influencers, including Jess Millichamp and Lauren Causer, to talk about relatable women's topics and the pressures of social media.</div>
+  </div>
+</section>
+
+<section class="camps" id="bts" aria-label="Behind the scenes content">
+  <article class="camp">
+    <h2>behind the scenes content</h2>
+    <p class="camp-line">All of the behind the scenes content here was produced by me.</p>
+    <div class="camp-row">
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
+      <div class="reel" tabindex="0" aria-label="Behind the scenes videos, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/bts/v5.mp4" data-poster="assets/video/bts/posters/v5.jpg?v=4" poster="assets/video/bts/posters/v5.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic courtside club"></video><button class="play" type="button" aria-label="Play mini mic courtside club with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v1.mp4" data-poster="assets/video/bts/posters/v1.jpg?v=4" poster="assets/video/bts/posters/v1.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes on the XR shoot"></video><button class="play" type="button" aria-label="Play behind the scenes on the XR shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v2.mp4" data-poster="assets/video/bts/posters/v2.jpg?v=4" poster="assets/video/bts/posters/v2.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic on set"></video><button class="play" type="button" aria-label="Play mini mic on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v3.mp4" data-poster="assets/video/bts/posters/v3.jpg?v=4" poster="assets/video/bts/posters/v3.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="courtside club, the women on set"></video><button class="play" type="button" aria-label="Play courtside club, the women on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v4.mp4" data-poster="assets/video/bts/posters/v4.jpg?v=4" poster="assets/video/bts/posters/v4.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="e-com shoot behind the scenes"></video><button class="play" type="button" aria-label="Play e-com shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v6.mp4" data-poster="assets/video/bts/posters/v6.jpg?v=4" poster="assets/video/bts/posters/v6.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="studio shoot behind the scenes"></video><button class="play" type="button" aria-label="Play studio shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v7.mp4" data-poster="assets/video/bts/posters/v7.jpg?v=4" poster="assets/video/bts/posters/v7.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes story"></video><button class="play" type="button" aria-label="Play behind the scenes story with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v9.mp4" data-poster="assets/video/bts/posters/v9.jpg?v=4" poster="assets/video/bts/posters/v9.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="brand event"></video><button class="play" type="button" aria-label="Play brand event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    </div>
+    <div class="mood">
+      <img src="assets/bts/a.jpg?v=4" alt="Model in a burgundy Lovall sweatshirt and fur mittens" loading="lazy" style="grid-area: a; --area: a">
+      <img src="assets/bts/b.jpg?v=4" alt="Reference prints pinned up on set" loading="lazy" style="grid-area: b; --area: b">
+      <img src="assets/bts/c.jpg?v=4" alt="Model portrait with cap and earphones" loading="lazy" style="grid-area: c; --area: c">
+      <img src="assets/bts/d.jpg?v=4" alt="Polaroids and product laid out on a table" loading="lazy" style="grid-area: d; --area: d">
+      <img src="assets/bts/e.jpg?v=4" alt="Hair styling in the mirror before a shot" loading="lazy" style="grid-area: e; --area: e">
+      <img src="assets/bts/f.jpg?v=4" alt="Pinning references to a mood board" loading="lazy" style="grid-area: f; --area: f">
+      <img src="assets/bts/g.jpg?v=4" alt="Model in a fur hat on set" loading="lazy" style="grid-area: g; --area: g">
+      <img src="assets/bts/h.jpg?v=4" alt="Crew filming the jeep on the XR stage" loading="lazy" style="grid-area: h; --area: h">
+      <img src="assets/bts/i.jpg?v=4" alt="Styling the clothing rail" loading="lazy" style="grid-area: i; --area: i">
+      <img src="assets/bts/j.jpg?v=4" alt="Model on set beside the shoe line-up" loading="lazy" style="grid-area: j; --area: j">
+      <img src="assets/bts/k.jpg?v=4" alt="Model in the jeep on the XR stage" loading="lazy" style="grid-area: k; --area: k">
+      <img src="assets/bts/l.jpg?v=4" alt="Mood board and clothing rail" loading="lazy" style="grid-area: l; --area: l">
+      <img src="assets/bts/m.jpg?v=4" alt="Two models in deckchairs on the snow set" loading="lazy" style="grid-area: m; --area: m">
+      <img src="assets/bts/n.jpg?v=4" alt="Model in a deckchair on the snow set" loading="lazy" style="grid-area: n; --area: n">
+      <img src="assets/bts/o.jpg?v=4" alt="Courtside chair on a tennis court shoot" loading="lazy" style="grid-area: o; --area: o">
+      <img src="assets/bts/p.jpg?v=4" alt="Model seated by the lake" loading="lazy" style="grid-area: p; --area: p">
+      <img src="assets/bts/q.jpg?v=4" alt="Model portrait under the trees" loading="lazy" style="grid-area: q; --area: q">
+      <img src="assets/bts/r.jpg?v=4" alt="Photographing two models by the lake" loading="lazy" style="grid-area: r; --area: r">
+    </div>
+  </article>
+</section>
+
+<section class="camps" id="curation" aria-label="Instagram visual curation">
+  <article class="camp">
+    <h2>Instagram visual curation</h2>
+    <p class="camp-line">grid planning for Eshi and Lovall.</p>
+    <div class="grids">
+      <figure><img src="assets/curation/eshi-grid.jpg" alt="Eshi Instagram grid layout for summer" loading="lazy" width="1080" height="2270"><figcaption>Eshi</figcaption></figure>
+      <figure><img src="assets/curation/lovall-grid.jpg" alt="Lovall Instagram grid layout" loading="lazy" width="1080" height="2403"><figcaption>Lovall</figcaption></figure>
+    </div>
+    <div class="cfacts one">
+      <div><b>ownership</b>For Lovall and Eshi, first impressions on social matter. I curate each grid to feel premium and aspirational, showing both the products and the lifestyle that comes with them.</div>
+    </div>
+  </article>
+</section>
+
+<section class="camps" id="olivias" aria-label="More Olivia's content">
+  <article class="camp">
+    <h2>more Olivia's content</h2>
+    <p class="camp-line">A selection of videos I created during my time working for the brand.</p>
+    <div class="camp-row">
+      <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
+      <div class="reel" tabindex="0" aria-label="Olivia's: more pieces, scroll sideways"><figure class="clip "><span class="tp">top performing ad for Olivia's</span><div class="print"><video data-src="assets/video/olivias/v17.mp4" data-poster="assets/video/olivias/posters/v17.jpg?v=4" poster="assets/video/olivias/posters/v17.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="home envy"></video><button class="play" type="button" aria-label="Play home envy with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div><figcaption>I was the sole creator of this project, which resulted in a significant return on ad spend for the brand.</figcaption></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v02.mp4" data-poster="assets/video/olivias/posters/v02.jpg?v=4" poster="assets/video/olivias/posters/v02.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="bank holiday ready"></video><button class="play" type="button" aria-label="Play bank holiday ready with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v05.mp4" data-poster="assets/video/olivias/posters/v05.jpg?v=4" poster="assets/video/olivias/posters/v05.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="muse collection event"></video><button class="play" type="button" aria-label="Play muse collection event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v15.mp4" data-poster="assets/video/olivias/posters/v15.jpg?v=4" poster="assets/video/olivias/posters/v15.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="cosy details"></video><button class="play" type="button" aria-label="Play cosy details with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v09.mp4" data-poster="assets/video/olivias/posters/v09.jpg?v=4" poster="assets/video/olivias/posters/v09.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="christmas"></video><button class="play" type="button" aria-label="Play christmas with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v16.mp4" data-poster="assets/video/olivias/posters/v16.jpg?v=4" poster="assets/video/olivias/posters/v16.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="lounge styling"></video><button class="play" type="button" aria-label="Play lounge styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v01.mp4" data-poster="assets/video/olivias/posters/v01.jpg?v=4" poster="assets/video/olivias/posters/v01.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes at a shoot"></video><button class="play" type="button" aria-label="Play behind the scenes at a shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v03.mp4" data-poster="assets/video/olivias/posters/v03.jpg?v=4" poster="assets/video/olivias/posters/v03.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="styling a guest bedroom"></video><button class="play" type="button" aria-label="Play styling a guest bedroom with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v04.mp4" data-poster="assets/video/olivias/posters/v04.jpg?v=4" poster="assets/video/olivias/posters/v04.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="table setting"></video><button class="play" type="button" aria-label="Play table setting with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v06.mp4" data-poster="assets/video/olivias/posters/v06.jpg?v=4" poster="assets/video/olivias/posters/v06.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="velvet chair styling"></video><button class="play" type="button" aria-label="Play velvet chair styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v07.mp4" data-poster="assets/video/olivias/posters/v07.jpg?v=4" poster="assets/video/olivias/posters/v07.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="create your nordic life"></video><button class="play" type="button" aria-label="Play create your nordic life with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v08.mp4" data-poster="assets/video/olivias/posters/v08.jpg?v=4" poster="assets/video/olivias/posters/v08.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="healthy home habits"></video><button class="play" type="button" aria-label="Play healthy home habits with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v10.mp4" data-poster="assets/video/olivias/posters/v10.jpg?v=4" poster="assets/video/olivias/posters/v10.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="tidy house, tidy mind"></video><button class="play" type="button" aria-label="Play tidy house, tidy mind with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v11.mp4" data-poster="assets/video/olivias/posters/v11.jpg?v=4" poster="assets/video/olivias/posters/v11.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="curve collection styling"></video><button class="play" type="button" aria-label="Play curve collection styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v12.mp4" data-poster="assets/video/olivias/posters/v12.jpg?v=4" poster="assets/video/olivias/posters/v12.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="sideboard styling"></video><button class="play" type="button" aria-label="Play sideboard styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v13.mp4" data-poster="assets/video/olivias/posters/v13.jpg?v=4" poster="assets/video/olivias/posters/v13.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="armchair styling"></video><button class="play" type="button" aria-label="Play armchair styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v14.mp4" data-poster="assets/video/olivias/posters/v14.jpg?v=4" poster="assets/video/olivias/posters/v14.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="garden sofa"></video><button class="play" type="button" aria-label="Play garden sofa with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    </div>
+  </article>
+</section>
+
+<section class="brand grad" id="graduate-film" aria-labelledby="grad-title">
+  <h2 id="grad-title">The People We Once Knew</h2>
+  <div class="film wide">
+    <video data-src="assets/video/people-we-once-knew.mp4" data-poster="assets/video/posters/people.jpg?v=2" poster="assets/video/posters/people.jpg?v=2" preload="none" playsinline disablepictureinpicture aria-label="The People We Once Knew, my graduate film"></video>
+    <button class="play" type="button" aria-label="Play The People We Once Knew with sound"></button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+  </div>
+  <div class="facts">
+    <div><b>the film</b>The People We Once Knew is an exploration of grief, reflection and gratitude, and the existential questions that come from experiencing grief as a young adult.</div>
+    <div><b>expose19</b>My graduate film, selected for the EXPOSE19 showcase at Staffordshire University and recognised for its raw, unapologetic portrayal of unspoken thoughts.</div>
+    <div><b>looking back</b>It is still one of the projects I am most proud of, and a reminder of how important expression was for me growing up.</div>
+  </div>
+</section>
+
+<section class="brand grad" id="keep-on" aria-labelledby="keep-title">
+  <h2 id="keep-title">Keep On Keeping On</h2>
+  <div class="film wide sixteen">
+    <video data-src="assets/video/keep-on-keeping-on.mp4" data-poster="assets/video/posters/keep-on.jpg?v=2" poster="assets/video/posters/keep-on.jpg?v=2" preload="none" playsinline disablepictureinpicture aria-label="Keep On Keeping On"></video>
+    <button class="play" type="button" aria-label="Play Keep On Keeping On with sound"></button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+  </div>
+  <div class="facts">
+    <div><b>the film</b>I made this experimental documentary early in university, after my dad was diagnosed with multiple sclerosis, as he dealt with memory fog and worried about losing precious memories.</div>
+    <div><b>the process</b>We visited his hometown and childhood house, and I let him guide me through his memories. I had no plan: I just wanted to listen and centre the piece around his experience.</div>
+    <div><b>looking back</b>Experimenting during my university years let me try different styles of film and find my voice. I really enjoyed capturing raw moments and shaping the story in the edit.</div>
+  </div>
+</section>
+
+<section class="camps" id="about" aria-label="About me">
+  <article class="camp">
+    <h2>about me</h2>
+    <div class="about-me">
+      <figure class="about-print"><span class="sheet a" aria-hidden="true"></span><span class="sheet b" aria-hidden="true"></span><div class="top"><img src="assets/about/on-set.jpg" alt="Laura filming a model on a studio set" loading="lazy" width="1166" height="1400"></div></figure>
+      <div>
+        <p>Hi, I'm Laura, creative to the core with 7+ years' experience, bringing brand stories to life through engaging content.</p>
+        <p>My experience spans video, photography, creative direction, social, podcasts, design and animation.</p>
+        <p>Beyond work, my creativity continues with a niche passion for miniatures, dioramas and homemade gifts.</p>
+        <p>I believe in advocating for change and care about mental health awareness, fundraising for Stride for Palestinians, the MS Society, Mind and Maggie's Manchester.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="camps" id="contact" aria-label="Contact">
+  <article class="camp">
+    <h2>get in touch</h2>
+    <p class="camp-line">Thank you for visiting my studio.</p>
+    <ul class="reach">
+      <li><a href="mailto:laurosework@gmail.com">laurosework@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/laurarosehyson/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="cta" href="assets/Laura-Hyson-CV.pdf" target="_blank" rel="noopener"><span>download my CV</span><svg class="loop" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="shade" d="M6 7Q60 5 193 5.6L194 49.6Q120 52.8 6.6 51Q5.4 30 6 7Z"/><path class="line" d="M4.6 6.2Q60 3.4 194.2 4.1L195.6 50.6Q120 54.4 5.3 52.4Q3.7 30 4.3 4.6L17 5.4"/></svg></a></li>
+    </ul>
+  </article>
+</section>
+
+<script>
+// contents menu: opens a slip of links; closes on a click, Esc, or anywhere else
+{
+  const btn = document.getElementById('menu-btn'), panel = document.getElementById('contents');
+  const set = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', e => { e.preventDefault(); set(panel.hidden); });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) set(false); });
+}
+</script>
+
+<script>
+// brand film: same play, sound and scrub behaviour as the row; starting it pauses everything else
+document.querySelectorAll('.film').forEach(f => {
+  const v = f.querySelector('video'), play = f.querySelector('.play'), snd = f.querySelector('.snd');
+  const bar = document.createElement('input');
+  bar.type = 'range'; bar.className = 'scrub'; bar.min = 0; bar.max = 1000; bar.step = 1; bar.value = 0; bar.setAttribute('aria-label', 'Scrub the film');
+  f.appendChild(bar);
+  const label = () => { snd.textContent = v.muted ? 'sound off' : 'sound on'; };
+  const paint = () => { const p = Math.min(Math.max(v.currentTime / Math.max(v.duration || 0, .01), 0), 1); bar.value = p * 1000; bar.style.setProperty('--p', p * 100 + '%'); };
+  let dragging = false;
+  play.addEventListener('click', () => {
+    if (!v.paused) { v.pause(); return; }
+    if (!v.getAttribute('src')) v.src = v.dataset.src;
+    v.muted = false;
+    v.play().catch(() => { v.muted = true; v.play(); });
+  });
+  snd.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; label(); });
+  bar.addEventListener('input', () => { if (v.duration) { v.currentTime = bar.value / 1000 * v.duration; bar.style.setProperty('--p', bar.value / 10 + '%'); } });
+  bar.addEventListener('pointerdown', () => { dragging = true; });
+  addEventListener('pointerup', () => { dragging = false; });
+  bar.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); v.currentTime = Math.min(Math.max(v.currentTime + (e.key === 'ArrowRight' ? 5 : -5), 0), v.duration || 0); paint(); } });
+  v.addEventListener('timeupdate', () => { if (!dragging) paint(); });
+  v.addEventListener('play', () => { f.classList.add('playing', 'started'); label(); });
+  v.addEventListener('pause', () => f.classList.remove('playing'));
+  v.addEventListener('ended', () => { f.classList.remove('playing'); v.currentTime = 0; v.muted = true; });
+});
+// one voice at a time across the whole page
+document.addEventListener('play', e => { document.querySelectorAll('video').forEach(o => { if (o !== e.target) { o.pause(); o.muted = true; } }); }, true);
+</script>
 
 <script>
 // typewriter for "welcome to my studio": split both copies (ink + knockout) into letters with the same uneven delays
@@ -293,6 +888,91 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
   const next = () => { show((i + 1) % frames.length); if (i !== 0) t = setTimeout(next, holds[i]); };
   if (!still) t = setTimeout(next, holds[0] + 1000);
 }
+</script>
+
+<script>
+// selected work: arrows, lazy loading, and one-voice-at-a-time audio
+{
+  const row = document.getElementById('reel');
+  const clips = [...document.querySelectorAll('.clip')];   // the row and the campaign sections share one player
+  const vids = clips.map(c => c.querySelector('video'));
+  const prev = document.querySelector('.arrow.prev'), next = document.querySelector('.arrow.next');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // arrows scroll the row by most of a screenful
+  const go = dir => row.scrollBy({ left: dir * Math.max(row.clientWidth * .8, 200), behavior: calm ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  const edges = () => { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; };
+  row.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+
+  // lazy: posters only when near the row's edge; the video file itself is fetched only when you press play
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; io.unobserve(e.target); } }), { root: row, rootMargin: '0px 400px' });
+  vids.forEach(v => io.observe(v));
+
+  // one at a time: starting a clip stops and silences every other one
+  const stopOthers = keep => vids.forEach(v => { if (v !== keep) { v.pause(); v.muted = true; } });
+  clips.forEach(c => {
+    const v = c.querySelector('video'), play = c.querySelector('.play'), snd = c.querySelector('.snd');
+    const label = () => { snd.textContent = v.muted ? 'sound off' : 'sound on'; };
+    play.addEventListener('click', () => {
+      if (!v.paused) { v.pause(); return; }
+      stopOthers(v);
+      const start = parseFloat(v.dataset.start || 0);   // some clips begin on their thumbnail frame
+      if (!v.getAttribute('src')) v.src = v.dataset.src + (start ? '#t=' + start : '');
+      v.muted = false;                                   // sound only starts when you press play
+      v.play().catch(() => { v.muted = true; v.play(); });
+    });
+    // scrub bar: drag, tap or use the arrow keys (5 seconds a press) to go back and forward
+    const bar = document.createElement('input');
+    bar.type = 'range'; bar.className = 'scrub'; bar.min = 0; bar.max = 1000; bar.step = 1; bar.value = 0;
+    bar.setAttribute('aria-label', 'Scrub ' + v.getAttribute('aria-label'));
+    c.querySelector('.print').appendChild(bar);
+    const from = () => 0, span = () => Math.max(v.duration || 0, .01);   // the bar always covers the whole video, even when play begins part-way in
+    let dragging = false;
+    const paint = () => { const f = Math.min(Math.max((v.currentTime - from()) / span(), 0), 1); bar.value = f * 1000; bar.style.setProperty('--p', f * 100 + '%'); };
+    bar.addEventListener('input', () => { if (!v.duration) return; v.currentTime = from() + bar.value / 1000 * span(); bar.style.setProperty('--p', bar.value / 10 + '%'); });
+    bar.addEventListener('pointerdown', () => { dragging = true; });
+    addEventListener('pointerup', () => { dragging = false; });
+    bar.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); v.currentTime = Math.min(Math.max(v.currentTime + (e.key === 'ArrowRight' ? 5 : -5), from()), v.duration || 0); paint(); } });
+    v.addEventListener('timeupdate', () => { if (!dragging) paint(); });
+    v.addEventListener('play', () => c.classList.add('started'));
+    snd.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; label(); });
+    v.addEventListener('play', () => { stopOthers(v); c.classList.add('playing'); label(); });
+    v.addEventListener('pause', () => c.classList.remove('playing'));
+    v.addEventListener('ended', () => { c.classList.remove('playing'); v.currentTime = parseFloat(v.dataset.start || 0); v.muted = true; });
+  });
+}
+
+// campaign rows: arrows scroll each row
+document.querySelectorAll('.camp-row').forEach(w => {
+  const row = w.querySelector('.reel'), prev = w.querySelector('.prev'), next = w.querySelector('.next');
+  const go = d => row.scrollBy({ left: d * Math.max(row.clientWidth * .8, 200), behavior: 'smooth' });
+  const edges = () => { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; };
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  row.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+});
+</script>
+<script>
+/* phones: "read more" buttons in front of the longer text (hidden on desktop, where all text shows) */
+(() => {
+  let n = 0;
+  const tuck = (els, label) => {
+    if (!els.length) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'more-btn';
+    const set = open => { b.setAttribute('aria-expanded', open); b.textContent = open ? 'close −' : label + ' +'; els.forEach(e => e.classList.toggle('shut', !open)); };
+    els[0].before(b);
+    els.forEach(e => { e.id ||= 'more-' + (++n); });
+    b.setAttribute('aria-controls', els.map(e => e.id).join(' '));
+    b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+    set(false);
+    /* only the element right after the button is caught by the CSS, so wrap several */
+    if (els.length > 1) { const w = document.createElement('div'); b.after(w); els.forEach(e => { w.append(e); e.classList.remove('shut'); }); w.id = 'more-' + (++n); b.setAttribute('aria-controls', w.id); w.className = 'shut'; els.splice(0, els.length, w); }
+  };
+  document.querySelectorAll('.facts, .cfacts').forEach(e => tuck([e], 'read more'));
+  document.querySelectorAll('figcaption .why').forEach(e => tuck([e], 'why it worked'));
+  tuck([...document.querySelectorAll('.about-me p')].slice(1), 'more about me');
+})();
 </script>
 </body>
 </html>
