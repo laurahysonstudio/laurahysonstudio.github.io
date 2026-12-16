@@ -393,6 +393,11 @@ body::after { display: none; }
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
   .hero .welcome .ink-line::after { animation: write 1.3s .35s linear both; }
 }
+/* phones: the opening screen reaches behind Safari's floating toolbar, so the next section stays out of sight.
+   The extra height goes underneath, leaving "uk based / portfolio 2026" where it was */
+@media (max-width: 640px) {
+  .hero { min-height: calc(100lvh + 24px); padding-bottom: calc(100lvh - 100svh + 38px); }
+}
 </style>
 </head>
 <body>
