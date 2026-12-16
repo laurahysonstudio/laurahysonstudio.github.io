@@ -393,12 +393,16 @@ body::after { display: none; }
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
   .hero .welcome .ink-line::after { animation: write 1.3s .35s linear both; }
 }
-/* phones: the opening screen reaches behind Safari's floating toolbar, so the next section stays out of sight.
-   The extra height goes underneath, leaving "uk based / portfolio 2026" where it was */
+/* phones: the opening screen is as tall as the phone's whole screen (Safari's own units stop short of its floating toolbar),
+   so the next section stays out of sight. The extra height goes underneath; "uk based / portfolio 2026" stay put */
 @media (max-width: 640px) {
-  .hero { min-height: calc(100lvh + 24px); padding-bottom: calc(100lvh - 100svh + 38px); }
+  .hero { min-height: var(--screen-h, calc(100lvh + 24px)); padding-bottom: calc(var(--screen-h, calc(100lvh + 24px)) - 100svh + 14px); }
 }
 </style>
+<script>
+// phones: tell the opening screen how tall the phone really is (set once, so it never jumps while scrolling)
+if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.documentElement.style.setProperty('--screen-h', (screen.height - 30) + 'px');
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
