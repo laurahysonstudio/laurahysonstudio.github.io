@@ -55,7 +55,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 .hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto auto; padding: clamp(24px, 5.6vw, 76px) max(2.4vw, 16px) clamp(20px, 2.4vw, 32px); }
 
 /* one voice for all hero text: medium weight, lowercase, slightly tight, as the pin */
-.bar, .corners, .intro { text-transform: lowercase; }
+.bar, .corners, .intro { }
 .bar, .corners { font: 500 clamp(13px, 1.25vw, 18px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); }
 .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 16px; }
 .bar .name { justify-self: start; }
@@ -88,7 +88,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 .photo[data-ink="dark"] .knock .welcome .ink-line { color: #8FA4EA; } /* wax on a dark print catches the light */
 /* the original lettering is used as a mask, so its colour can change */
 .photo { container-type: inline-size; }
-.welcome .ink-line { display: block; font: 400 25cqw/1.2 "Rainy Days", "Bradley Hand", "Bradley Hand", cursive; color: var(--cobalt); white-space: nowrap; text-transform: lowercase; clip-path: inset(0 0 0 0); transform: skewX(9deg); /* stands the letters up a little: Rainy Days leans hard to the right */ }
+.welcome .ink-line { display: block; font: 400 25cqw/1.2 "Rainy Days", "Bradley Hand", "Bradley Hand", cursive; color: var(--cobalt); white-space: nowrap; clip-path: inset(0 0 0 0); transform: skewX(9deg); /* stands the letters up a little: Rainy Days leans hard to the right */ }
 
 /* ANALOG TEST: "Welcome to my studio" as cobalt wax crayon on cold-press paper.
    The original lettering is thickened, given a hand wobble, and broken up by grain,
@@ -157,7 +157,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 
 /* 5 · Selected work: one horizontal row of 9:16 videos. Silent until you press play; only one plays at a time */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-.work { position: relative; padding: clamp(40px, 7vw, 100px) 0 clamp(48px, 8vw, 110px); text-transform: lowercase; }
+.work { position: relative; padding: clamp(40px, 7vw, 100px) 0 clamp(48px, 8vw, 110px); }
 .work-head { display: flex; justify-content: space-between; align-items: center; padding: 0 max(2.4vw, 16px); }
 .work-head h2 { margin: 0; font: 500 clamp(13px, 1.25vw, 18px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); }
 .arrows { display: flex; gap: 4px; }
@@ -175,7 +175,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 .play::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -10px 0 0 -6px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent var(--cobalt); transition: opacity .25s; }
 .play:hover::before { scale: 1.06; }
 .clip.playing .play::before, .clip.playing .play::after { opacity: 0; }
-.snd { position: absolute; right: 8px; top: 8px; padding: 5px 10px; border: 0; border-radius: 999px; background: rgb(253 252 249 / .92); color: var(--cobalt); font: 500 12px/1 var(--sans); text-transform: lowercase; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.snd { position: absolute; right: 8px; top: 8px; padding: 5px 10px; border: 0; border-radius: 999px; background: rgb(253 252 249 / .92); color: var(--cobalt); font: 500 12px/1 var(--sans); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; }
 .clip.playing .snd { opacity: 1; pointer-events: auto; }
 /* scrub bar: appears once a clip has been played, stays while paused so you can go back and forward */
 .print::after { content: ""; position: absolute; left: 1.4%; right: 1.4%; bottom: 1.4%; height: 64px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .25s; background: linear-gradient(to top, rgb(0 0 0 / .28), transparent); }
@@ -189,7 +189,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 .scrub::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; border: 0; background: #FDFCF9; box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 1px 3px rgb(0 0 0 / .3); }
 .scrub:focus-visible { outline: 2px solid #FDFCF9; outline-offset: 2px; border-radius: 4px; }
 /* brand film: full-bleed 16:9 under the video row */
-.brand { position: relative; padding: 0 0 clamp(48px, 8vw, 110px); text-transform: lowercase; color: var(--blue-small); }
+.brand { position: relative; padding: 0 0 clamp(48px, 8vw, 110px); color: var(--blue-small); }
 .brand h2 { margin: clamp(10px, 2vw, 28px) 0 clamp(26px, 3.2vw, 46px); padding: 0 max(2.4vw, 16px); font: 400 clamp(26px, 2.8vw, 42px)/1 "Rainy Days", cursive; letter-spacing: 0; rotate: -1deg; transform-origin: center; transform: skewX(9deg); text-align: center; filter: url(#crayon-sm); /* same wax crayon as the welcome script */ }
 .film { position: relative; z-index: 2; width: 100%; aspect-ratio: 16 / 9; background: #14213f; isolation: isolate; }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -208,7 +208,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 @media (max-width: 640px) { .clip { width: 62vw; } }
 /* top performer: script note above video 01; every clip gets the same headroom so the row stays level */
 .clip { padding-top: 40px; align-self: flex-start; }
-.tp { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; font: 400 clamp(16px, 1.45vw, 21px)/1 "Rainy Days", cursive; color: var(--cobalt); rotate: -0.8deg; transform-origin: left bottom; filter: url(#crayon-sm); }
+.tp { position: absolute; text-transform: lowercase; left: 0; top: 0; display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; font: 400 clamp(16px, 1.45vw, 21px)/1 "Rainy Days", cursive; color: var(--cobalt); rotate: -0.8deg; transform-origin: left bottom; filter: url(#crayon-sm); }
 .tp svg { overflow: visible; width: 32px; height: 32px; margin-bottom: -13px; margin-left: -2px; stroke-width: 1.6; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 /* notes under the row videos: same layout as the facts columns (line, faded heading, text) */
 .clip figcaption:has(.why) { margin-top: clamp(20px, 2.4vw, 34px); border-top: 1px solid; padding-top: 12px; font: 400 clamp(13px, 1.05vw, 15px)/1.5 var(--sans); }
@@ -245,7 +245,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 @media (max-width: 700px) { .brand { grid-template-columns: 16px 1fr 16px; } .facts div { grid-column: 2 !important; grid-row: auto; } .brand .film, .brand h2 { grid-column: 1 / -1; } }
 
 /* campaign section: staggered prints, three short columns */
-.campaign { position: relative; padding: 0 max(2.4vw, 16px) clamp(48px, 8vw, 110px); text-transform: lowercase; color: var(--blue-small); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(14px, 2vw, 28px); }
+.campaign { position: relative; padding: 0 max(2.4vw, 16px) clamp(48px, 8vw, 110px); color: var(--blue-small); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(14px, 2vw, 28px); }
 .campaign h2 { grid-column: 1 / -1; margin: clamp(10px, 2vw, 28px) 0 clamp(26px, 3.2vw, 46px); font: 400 clamp(26px, 2.8vw, 42px)/1 "Rainy Days", cursive; letter-spacing: 0; rotate: -1deg; transform: skewX(9deg); text-align: center; filter: url(#crayon-sm); }
 .campaign .clip { width: auto; padding-top: 0; margin: 0; align-self: start; }
 .campaign .c1 { grid-column: 2 / 6; } .campaign .c2 { grid-column: 6 / 9; margin-top: clamp(40px, 7vw, 110px); } .campaign .c3 { grid-column: 9 / 12; margin-top: clamp(14px, 2.4vw, 36px); }
@@ -255,7 +255,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; text-decorati
 @media (max-width: 700px) { .campaign { grid-template-columns: 1fr; row-gap: 28px; } .campaign .clip, .campaign .c1, .campaign .c2, .campaign .c3, .campaign .cfacts { grid-column: 1; margin-top: 0; } .campaign .cfacts { grid-template-columns: 1fr; row-gap: 20px; } }
 
 /* contents menu: a small paper slip under the top bar */
-.contents { position: fixed; z-index: 50; right: max(2.4vw, 16px); top: clamp(72px, 8.6vw, 118px); display: grid; gap: 2px; min-width: 210px; padding: 10px 6px; background: #FDFCF9; text-transform: lowercase; font: 500 clamp(13px, 1.25vw, 17px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); rotate: .8deg; filter: drop-shadow(.6px 1px .4px rgb(0 0 0 / .25)) drop-shadow(2px 4px 5px rgb(0 0 0 / .12)); }
+.contents { position: fixed; z-index: 50; right: max(2.4vw, 16px); top: clamp(72px, 8.6vw, 118px); display: grid; gap: 2px; min-width: 210px; padding: 10px 6px; background: #FDFCF9; font: 500 clamp(13px, 1.25vw, 17px)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--blue-small); rotate: .8deg; filter: drop-shadow(.6px 1px .4px rgb(0 0 0 / .25)) drop-shadow(2px 4px 5px rgb(0 0 0 / .12)); }
 .contents[hidden] { display: none; }
 .contents a { padding: 9px 12px; border-radius: 4px; text-decoration: none; display: flex; justify-content: space-between; gap: 18px; }
 .contents a:hover, .contents a:focus-visible { background: rgb(35 63 150 / .08); text-decoration: none; }
@@ -266,7 +266,7 @@ html { scroll-behavior: smooth; }
 .campaign .cfacts .wlink { border: 0; }
 
 /* campaigns: one simple template, repeated: title, one line, main film, a row of pieces, three facts */
-.camps { padding: clamp(40px, 7vw, 100px) max(2.4vw, 16px) clamp(40px, 6vw, 90px); text-transform: lowercase; color: var(--blue-small); }
+.camps { padding: clamp(40px, 7vw, 100px) max(2.4vw, 16px) clamp(40px, 6vw, 90px); color: var(--blue-small); }
 .camp { margin-bottom: clamp(70px, 10vw, 150px); }
 .camp h2 { margin: 0 0 8px; text-align: center; font: 400 clamp(30px, 4vw, 58px)/1 "Rainy Days", cursive; rotate: -1deg; transform: skewX(9deg); filter: url(#crayon-sm); color: var(--cobalt); }
 .about-me { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 64px); align-items: center; max-width: 960px; margin: clamp(16px, 2.5vw, 32px) auto 0; font: 500 clamp(15px, 1.35vw, 19px)/1.55 var(--sans); letter-spacing: -0.01em; color: var(--blue-big); }
@@ -335,7 +335,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .photo { width: 146px; }
   .welcome .ink-line { font-size: 15cqw; }
-  .more-btn { display: block; width: max-content; margin: 14px auto 0; padding: 8px 6px; border: 0; background: none; cursor: pointer; font: 500 12.5px/1 var(--sans); text-transform: lowercase; color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+  .more-btn { display: block; width: max-content; margin: 14px auto 0; padding: 8px 6px; border: 0; background: none; cursor: pointer; font: 500 12.5px/1 var(--sans); color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
   .brand .more-btn { grid-column: 1 / -1; justify-self: center; }
   .clip .more-btn { margin: 8px 0 0; padding-left: 0; }
   .more-btn + .shut { display: none !important; }
@@ -398,6 +398,8 @@ body::after { display: none; }
 @media (max-width: 640px) {
   .hero { min-height: var(--screen-h, calc(100lvh + 24px)); padding-bottom: calc(var(--screen-h, calc(100lvh + 24px)) - 100svh + 14px); }
 }
+/* handwritten titles stay lowercase, as part of the lettering */
+h2:not(#work-title), .welcome .ink-line { text-transform: lowercase; }
 </style>
 <script>
 // phones: tell the opening screen how tall the phone really is (set once, so it never jumps while scrolling)
@@ -467,23 +469,23 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
 <header class="hero">
   <nav class="bar" aria-label="Site">
     <a class="name" href="#">Laura Hyson</a>
-    <span class="role">Multidisciplinary creative producer</span>
+    <span class="role">Multidisciplinary Creative Producer</span>
     <a class="menu" href="#contents" id="menu-btn" aria-expanded="false" aria-controls="contents">Contents</a>
   </nav>
   <div class="contents" id="contents" hidden>
-    <a href="#work">selected work</a>
-    <a href="#brand">highest performing ad</a>
-    <a href="#campaigns">campaigns</a>
-    <a href="#coppafeel">coppafeel! partnership</a>
-    <a href="#graduate-film">graduate film</a>
-    <a href="#podcast">podcast</a>
-    <a href="#more-podcast">more podcast content</a>
-    <a href="#keep-on">keep on keeping on</a>
-    <a href="#bts">behind the scenes</a>
-    <a href="#curation">instagram curation</a>
-    <a href="#olivias">more olivia's content</a>
-    <a href="#about">about me</a>
-    <a href="#contact">contact</a>
+    <a href="#work">Selected work</a>
+    <a href="#brand">Highest performing ad</a>
+    <a href="#campaigns">Campaigns</a>
+    <a href="#coppafeel">CoppaFeel! partnership</a>
+    <a href="#graduate-film">Graduate film</a>
+    <a href="#podcast">Podcast</a>
+    <a href="#more-podcast">More podcast content</a>
+    <a href="#keep-on">Keep on keeping on</a>
+    <a href="#bts">Behind the scenes</a>
+    <a href="#curation">Instagram curation</a>
+    <a href="#olivias">More Olivia's content</a>
+    <a href="#about">About me</a>
+    <a href="#contact">Contact</a>
   </div>
 
   <div class="stage">
@@ -501,12 +503,12 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
       </div>
       <div class="flash" id="flash"></div>
       <h1 class="welcome" aria-label="Welcome to my studio"><span class="ink-line" aria-hidden="true">welcome to my studio</span></h1>
-      <div class="knock" aria-hidden="true"><div class="welcome"><span class="ink-line">welcome to my studio</span></div></div>
+      <div class="knock" aria-hidden="true"><div class="welcome"><span class="ink-line">Welcome to my studio</span></div></div>
     </figure>
   </div>
 
   <div class="intro">
-    <p class="lead">a digital storyteller, <span class="l2">stopping the scroll since 2019.</span></p>
+    <p class="lead">A digital storyteller, <span class="l2">stopping the scroll since 2019.</span></p>
     <p class="skills"><span>Video production</span> <span>Photography</span> <span>Creative direction</span> <span class="eol">Paid &amp; organic social</span><br> <span>Campaign development</span> <span>Visual curation</span> <span>Digital storytelling</span></p>
     <a class="cta" href="#work">View my work <span aria-hidden="true">↓</span><svg class="loop" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="shade" d="M6 7Q60 5 193 5.6L194 49.6Q120 52.8 6.6 51Q5.4 30 6 7Z"/><path class="line" d="M4.6 6.2Q60 3.4 194.2 4.1L195.6 50.6Q120 54.4 5.3 52.4Q3.7 30 4.3 4.6L17 5.4"/></svg></a>
   </div>
@@ -519,7 +521,7 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
 
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="work-head">
-    <h2 id="work-title">selected work</h2>
+    <h2 id="work-title">Selected work</h2>
     <div class="arrows">
       <button class="arrow prev" type="button" aria-label="Previous videos" disabled>←</button>
       <button class="arrow next" type="button" aria-label="Next videos">→</button>
@@ -527,118 +529,118 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
   </div>
   <div class="reel" id="reel" tabindex="0" aria-label="Video work, scroll sideways">
       <figure class="clip">
-        <span class="tp">high performing ad <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 15C24 10 32 30 -9 33M-2 27l-8 6 8 5"/></svg></span>
+        <span class="tp">High performing ad <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 15C24 10 32 30 -9 33M-2 27l-8 6 8 5"/></svg></span>
         <div class="print">
           <video data-start="4.82" data-src="assets/video/first-row/f00.mp4" data-poster="assets/video/first-row/posters/f00.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 01"></video>
           <button class="play" type="button" aria-label="Play video 01 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
-        <figcaption>high performing ad<p class="why">why it worked: movement from the first frame and visible inclusivity. our second highest return on ad spend in 4 years.</p></figcaption>
+        <figcaption>High performing ad<p class="why">Why it worked: movement from the first frame and visible inclusivity. Our second highest return on ad spend in 4 years.</p></figcaption>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f02.mp4" data-poster="assets/video/first-row/posters/f02.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 02"></video>
           <button class="play" type="button" aria-label="Play video 02 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f05.mp4" data-poster="assets/video/first-row/posters/f05.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 03"></video>
           <button class="play" type="button" aria-label="Play video 03 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f14.mp4" data-poster="assets/video/first-row/posters/f14.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 04"></video>
           <button class="play" type="button" aria-label="Play video 04 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f12.mp4" data-poster="assets/video/first-row/posters/f12.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 05"></video>
           <button class="play" type="button" aria-label="Play video 05 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f04.mp4" data-poster="assets/video/first-row/posters/f04.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 06"></video>
           <button class="play" type="button" aria-label="Play video 06 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f09.mp4" data-poster="assets/video/first-row/posters/f09.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 07"></video>
           <button class="play" type="button" aria-label="Play video 07 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f01.mp4" data-poster="assets/video/first-row/posters/f01.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 08"></video>
           <button class="play" type="button" aria-label="Play video 08 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
-        <figcaption>highest performing<br>AI-driven ad<p class="why">we a/b tested AI against filmed video. this was our first AI ad to perform notably higher.</p></figcaption>
+        <figcaption>Highest performing<br>AI-driven ad<p class="why">We A/B tested AI against filmed video. This was our first AI ad to perform notably higher.</p></figcaption>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f15.mp4" data-poster="assets/video/first-row/posters/f15.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 09"></video>
           <button class="play" type="button" aria-label="Play video 09 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f06.mp4" data-poster="assets/video/first-row/posters/f06.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 10"></video>
           <button class="play" type="button" aria-label="Play video 10 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f11.mp4" data-poster="assets/video/first-row/posters/f11.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 11"></video>
           <button class="play" type="button" aria-label="Play video 11 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f07.mp4" data-poster="assets/video/first-row/posters/f07.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 12"></video>
           <button class="play" type="button" aria-label="Play video 12 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f03.mp4" data-poster="assets/video/first-row/posters/f03.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 13"></video>
           <button class="play" type="button" aria-label="Play video 13 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f10.mp4" data-poster="assets/video/first-row/posters/f10.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 14"></video>
           <button class="play" type="button" aria-label="Play video 14 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f13.mp4" data-poster="assets/video/first-row/posters/f13.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 15"></video>
           <button class="play" type="button" aria-label="Play video 15 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
       <figure class="clip">
         <div class="print">
           <video data-src="assets/video/first-row/f08.mp4" data-poster="assets/video/first-row/posters/f08.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="video 16"></video>
           <button class="play" type="button" aria-label="Play video 16 with sound"></button>
-          <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+          <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
         </div>
       </figure>
   </div>
@@ -649,12 +651,12 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
   <div class="film" id="film">
     <video data-src="assets/video/brand-recognition.mp4" data-poster="assets/video/posters/brand.jpg?v=2" poster="assets/video/posters/brand.jpg?v=2" preload="none" playsinline disablepictureinpicture aria-label="Highest performing ad for lovall"></video>
     <button class="play" type="button" aria-label="Play the highest performing ad for lovall with sound"></button>
-    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
   </div>
   <div class="facts">
-    <div><b>my part</b>animation, editing and filming, shared with another videographer in my team.</div>
-    <div><b>the brief</b>Made in collaboration with the paid team to showcase the evolution of the brand and to tell a story of Lovall, the brand for all women.</div>
-    <div><b>the result</b>the highest return on ad spend we have ever had.</div>
+    <div><b>My part</b>Animation, editing and filming, shared with another videographer in my team.</div>
+    <div><b>The brief</b>Made in collaboration with the paid team to showcase the evolution of the brand and to tell a story of Lovall, the brand for all women.</div>
+    <div><b>The result</b>The highest return on ad spend we have ever had.</div>
   </div>
 </section>
 
@@ -663,47 +665,47 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
   <article class="camp" id="winter" aria-labelledby="winter-title">
     <h2 id="winter-title">Winter Uniform</h2>
     <p class="camp-line">The essentials that carry you through the colder months, from thermal leggings to thick, cosy hoodies.</p>
-    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/winter/f1.mp4" data-poster="assets/video/winter/posters/f1.jpg?v=2" poster="assets/video/winter/posters/f1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="winter uniform campaign video"></video><button class="play" type="button" aria-label="Play winter uniform campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/winter/f1.mp4" data-poster="assets/video/winter/posters/f1.jpg?v=2" poster="assets/video/winter/posters/f1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="winter uniform campaign video"></video><button class="play" type="button" aria-label="Play winter uniform campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     <div class="camp-row">
       <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
-      <div class="reel" tabindex="0" aria-label="Winter Uniform: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/winter/w12.mp4" data-poster="assets/video/winter/posters/w12.jpg" poster="assets/video/winter/posters/w12.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="gondola ad"></video><button class="play" type="button" aria-label="Play gondola ad with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w11.mp4" data-poster="assets/video/winter/posters/w11.jpg" poster="assets/video/winter/posters/w11.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="snow angel ad"></video><button class="play" type="button" aria-label="Play snow angel ad with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w1.mp4" data-poster="assets/video/winter/posters/w1.jpg" poster="assets/video/winter/posters/w1.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="winter teaser"></video><button class="play" type="button" aria-label="Play winter teaser with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w10.mp4" data-poster="assets/video/winter/posters/w10.jpg" poster="assets/video/winter/posters/w10.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="ecom winter tease"></video><button class="play" type="button" aria-label="Play ecom winter tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w2.mp4" data-poster="assets/video/winter/posters/w2.jpg" poster="assets/video/winter/posters/w2.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="knitwear video"></video><button class="play" type="button" aria-label="Play knitwear video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="stillp"><div class="print"><img src="assets/winter/mag-1.jpg" alt="Magazine cover ad" loading="lazy"></div></figure></div>
+      <div class="reel" tabindex="0" aria-label="Winter Uniform: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/winter/w12.mp4" data-poster="assets/video/winter/posters/w12.jpg" poster="assets/video/winter/posters/w12.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="gondola ad"></video><button class="play" type="button" aria-label="Play gondola ad with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w11.mp4" data-poster="assets/video/winter/posters/w11.jpg" poster="assets/video/winter/posters/w11.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="snow angel ad"></video><button class="play" type="button" aria-label="Play snow angel ad with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w1.mp4" data-poster="assets/video/winter/posters/w1.jpg" poster="assets/video/winter/posters/w1.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="winter teaser"></video><button class="play" type="button" aria-label="Play winter teaser with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w10.mp4" data-poster="assets/video/winter/posters/w10.jpg" poster="assets/video/winter/posters/w10.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="ecom winter tease"></video><button class="play" type="button" aria-label="Play ecom winter tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/winter/w2.mp4" data-poster="assets/video/winter/posters/w2.jpg" poster="assets/video/winter/posters/w2.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="knitwear video"></video><button class="play" type="button" aria-label="Play knitwear video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="stillp"><div class="print"><img src="assets/winter/mag-1.jpg" alt="Magazine cover ad" loading="lazy"></div></figure></div>
     </div>
-    <div class="cfacts"><div><b>the brief</b>Winter pieces are our best sellers, and we champion the essentials that carry you through the colder months, from thermal leggings to thick, cosy hoodies. We wanted to show that Lovall does winter best, and landed on the title Winter Uniform.</div><div><b>my part</b>As a creative team, we mocked up ideas for how Winter Uniform could look. We knew snow would excite our audience for winter, but the Alps were out of budget, so we found a UK studio that could recreate a snowy backdrop, giving the cosy ski trip feel for much less. I directed the studio team at the XR screen location to achieve the visuals we had in mind. We then developed the second part of the shoot: a drive to a cosy cabin, shooting at a Cheshire-based location. I then shaped the story in the edit and came up with more standalone ad concepts that aligned with the campaign's visual story. I also used my developing knowledge of AI prompting to create more experimental ad concepts to A/B test for paid socials.</div></div>
+    <div class="cfacts"><div><b>The brief</b>Winter pieces are our best sellers, and we champion the essentials that carry you through the colder months, from thermal leggings to thick, cosy hoodies. We wanted to show that Lovall does winter best, and landed on the title Winter Uniform.</div><div><b>My part</b>As a creative team, we mocked up ideas for how Winter Uniform could look. We knew snow would excite our audience for winter, but the Alps were out of budget, so we found a UK studio that could recreate a snowy backdrop, giving the cosy ski trip feel for much less. I directed the studio team at the XR screen location to achieve the visuals we had in mind. We then developed the second part of the shoot: a drive to a cosy cabin, shooting at a Cheshire-based location. I then shaped the story in the edit and came up with more standalone ad concepts that aligned with the campaign's visual story. I also used my developing knowledge of AI prompting to create more experimental ad concepts to A/B test for paid socials.</div></div>
   </article>
   <article class="camp" id="summer" aria-labelledby="summer-title">
     <h2 id="summer-title">Summer Campaign</h2>
-    <p class="camp-line">summer sale, denim edition and easy everyday styling.</p>
-    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/summer/s1.mp4" data-poster="assets/video/summer/posters/s1.jpg?v=2" poster="assets/video/summer/posters/s1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer campaign video"></video><button class="play" type="button" aria-label="Play summer campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    <p class="camp-line">Summer sale, denim edition and easy everyday styling.</p>
+    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/summer/s1.mp4" data-poster="assets/video/summer/posters/s1.jpg?v=2" poster="assets/video/summer/posters/s1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer campaign video"></video><button class="play" type="button" aria-label="Play summer campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     <div class="camp-row">
       <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
-      <div class="reel" tabindex="0" aria-label="Summer Campaign: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/first-row/f05.mp4" data-poster="assets/video/summer/posters/tease.jpg" poster="assets/video/summer/posters/tease.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="the modern minimalist tease"></video><button class="play" type="button" aria-label="Play the modern minimalist tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s2.mp4" data-poster="assets/video/summer/posters/s2.jpg?v=2" poster="assets/video/summer/posters/s2.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer sale now live"></video><button class="play" type="button" aria-label="Play summer sale now live with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s3.mp4" data-poster="assets/video/summer/posters/s3.jpg?v=2" poster="assets/video/summer/posters/s3.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer sale tease"></video><button class="play" type="button" aria-label="Play summer sale tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s4.mp4" data-poster="assets/video/summer/posters/s4.jpg?v=2" poster="assets/video/summer/posters/s4.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="best sellers in the sale"></video><button class="play" type="button" aria-label="Play best sellers in the sale with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s5.mp4" data-poster="assets/video/summer/posters/s5.jpg?v=2" poster="assets/video/summer/posters/s5.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="denim summer style"></video><button class="play" type="button" aria-label="Play denim summer style with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+      <div class="reel" tabindex="0" aria-label="Summer Campaign: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/first-row/f05.mp4" data-poster="assets/video/summer/posters/tease.jpg" poster="assets/video/summer/posters/tease.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="the modern minimalist tease"></video><button class="play" type="button" aria-label="Play the modern minimalist tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s2.mp4" data-poster="assets/video/summer/posters/s2.jpg?v=2" poster="assets/video/summer/posters/s2.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer sale now live"></video><button class="play" type="button" aria-label="Play summer sale now live with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s3.mp4" data-poster="assets/video/summer/posters/s3.jpg?v=2" poster="assets/video/summer/posters/s3.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="summer sale tease"></video><button class="play" type="button" aria-label="Play summer sale tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s4.mp4" data-poster="assets/video/summer/posters/s4.jpg?v=2" poster="assets/video/summer/posters/s4.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="best sellers in the sale"></video><button class="play" type="button" aria-label="Play best sellers in the sale with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/summer/s5.mp4" data-poster="assets/video/summer/posters/s5.jpg?v=2" poster="assets/video/summer/posters/s5.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="denim summer style"></video><button class="play" type="button" aria-label="Play denim summer style with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     </div>
-    <div class="cfacts"><div><b>the brief</b>Create a hybrid campaign that brought together The Modern Minimalist, our new denim launch, with the summer sale. The sale concept took inspiration from trending analogue content, using paper assets to make engaging short-form videos.</div><div><b>my part</b>My job was to make sure the two campaigns aligned visually, so they felt connected rather than too contrasting. I carefully considered colour combinations for design assets and created an overall visually cool campaign. I also created teaser videos for both the summer sale and The Modern Minimalist.</div></div>
+    <div class="cfacts"><div><b>The brief</b>Create a hybrid campaign that brought together The Modern Minimalist, our new denim launch, with the summer sale. The sale concept took inspiration from trending analogue content, using paper assets to make engaging short-form videos.</div><div><b>My part</b>My job was to make sure the two campaigns aligned visually, so they felt connected rather than too contrasting. I carefully considered colour combinations for design assets and created an overall visually cool campaign. I also created teaser videos for both the summer sale and The Modern Minimalist.</div></div>
   </article>
   <article class="camp" id="blackfriday" aria-labelledby="blackfriday-title">
     <h2 id="blackfriday-title">Black Friday</h2>
     <p class="camp-line">Our biggest Black Friday sale to date, including new product and elevated content.</p>
-    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf1.mp4" data-poster="assets/video/blackfriday/posters/bf1.jpg" poster="assets/video/blackfriday/posters/bf1.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday campaign video"></video><button class="play" type="button" aria-label="Play black friday campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+    <div class="camp-film"><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf1.mp4" data-poster="assets/video/blackfriday/posters/bf1.jpg" poster="assets/video/blackfriday/posters/bf1.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday campaign video"></video><button class="play" type="button" aria-label="Play black friday campaign video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     <div class="camp-row">
       <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
-      <div class="reel" tabindex="0" aria-label="Black Friday: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf2.mp4" data-poster="assets/video/blackfriday/posters/bf2.jpg" poster="assets/video/blackfriday/posters/bf2.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday launch"></video><button class="play" type="button" aria-label="Play black friday launch with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf3.mp4" data-poster="assets/video/blackfriday/posters/bf3.jpg" poster="assets/video/blackfriday/posters/bf3.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday grid tease"></video><button class="play" type="button" aria-label="Play black friday grid tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf4.mp4" data-poster="assets/video/blackfriday/posters/bf4.jpg" poster="assets/video/blackfriday/posters/bf4.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="discount reveal"></video><button class="play" type="button" aria-label="Play discount reveal with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf5.mp4" data-poster="assets/video/blackfriday/posters/bf5.jpg" poster="assets/video/blackfriday/posters/bf5.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="rip time reveal"></video><button class="play" type="button" aria-label="Play rip time reveal with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+      <div class="reel" tabindex="0" aria-label="Black Friday: more pieces, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf2.mp4" data-poster="assets/video/blackfriday/posters/bf2.jpg" poster="assets/video/blackfriday/posters/bf2.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday launch"></video><button class="play" type="button" aria-label="Play black friday launch with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf3.mp4" data-poster="assets/video/blackfriday/posters/bf3.jpg" poster="assets/video/blackfriday/posters/bf3.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="black friday grid tease"></video><button class="play" type="button" aria-label="Play black friday grid tease with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf4.mp4" data-poster="assets/video/blackfriday/posters/bf4.jpg" poster="assets/video/blackfriday/posters/bf4.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="discount reveal"></video><button class="play" type="button" aria-label="Play discount reveal with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/blackfriday/bf5.mp4" data-poster="assets/video/blackfriday/posters/bf5.jpg" poster="assets/video/blackfriday/posters/bf5.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="rip time reveal"></video><button class="play" type="button" aria-label="Play rip time reveal with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     </div>
-    <div class="cfacts"><div><b>the brief</b>Create darker photography for the Black Friday teasers, then reveal the newer e-com content at launch, without it feeling too off-brand. The team loved the paper assets from the last sale, so we wanted to keep finding new ways to use different paper assets to reveal the Black Friday discounts and launch date.</div><div><b>my part</b>I researched asset templates, created short-form animated videos, and shot and edited the main campaign videos.</div></div>
+    <div class="cfacts"><div><b>The brief</b>Create darker photography for the Black Friday teasers, then reveal the newer e-com content at launch, without it feeling too off-brand. The team loved the paper assets from the last sale, so we wanted to keep finding new ways to use different paper assets to reveal the Black Friday discounts and launch date.</div><div><b>My part</b>I researched asset templates, created short-form animated videos, and shot and edited the main campaign videos.</div></div>
   </article>
 </section>
 
 <section class="brand grad coppa" id="coppafeel" aria-labelledby="coppa-title">
   <h2 id="coppa-title">Olivia's x CoppaFeel!</h2>
-  <figure class="clip c1"><div class="print"><video data-src="assets/coppafeel/body-check.mp4" data-poster="assets/coppafeel/body-check.jpg" poster="assets/coppafeel/body-check.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="the check your body video"></video><button class="play" type="button" aria-label="Play the check your body video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c1"><div class="print"><video data-src="assets/coppafeel/body-check.mp4" data-poster="assets/coppafeel/body-check.jpg" poster="assets/coppafeel/body-check.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="the check your body video"></video><button class="play" type="button" aria-label="Play the check your body video with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
   <figure class="stillp tall c2"><div class="print"><img src="assets/coppafeel/studio.jpg" alt="Behind the scenes: lights and camera set up in front of the pink studio wall" loading="lazy"></div></figure>
-  <figure class="clip c3"><div class="print"><video data-src="assets/coppafeel/london-visit.mp4" data-poster="assets/coppafeel/london-visit.jpg?v=2" poster="assets/coppafeel/london-visit.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="our visit to CoppaFeel in London"></video><button class="play" type="button" aria-label="Play our visit to CoppaFeel in London with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c3"><div class="print"><video data-src="assets/coppafeel/london-visit.mp4" data-poster="assets/coppafeel/london-visit.jpg?v=2" poster="assets/coppafeel/london-visit.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="our visit to CoppaFeel in London"></video><button class="play" type="button" aria-label="Play our visit to CoppaFeel in London with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
   <figure class="stillp sq c1"><div class="print"><img src="assets/coppafeel/boob-talk.jpg" alt="Boob Talk, in partnership with Olivia's and CoppaFeel!" loading="lazy"></div></figure>
   <figure class="stillp sq c2"><div class="print"><img src="assets/coppafeel/torso.jpg" alt="Torso ornament against the pink wall" loading="lazy"></div></figure>
   <figure class="stillp sq c3"><div class="print"><img src="assets/coppafeel/chair.jpg" alt="Armchair and side tables against the pink wall" loading="lazy"></div></figure>
   <div class="facts">
-    <div><b>the brief</b>a year-long partnership between Olivia's and CoppaFeel!, to help ensure breast cancer is diagnosed early, with £5 donated for every item sold from the exclusive collection.</div>
-    <div><b>my part</b>I was involved in the initial concept, how we could partner with CoppaFeel!, and how to create content around advocacy and informative messaging.</div>
-    <div><b>my ownership</b>I took ownership of the content, making sure we included CoppaFeel! content each month and that it stayed consistent across brand channels.<br><br>Painting part of the studio pink as a backdrop for CoppaFeel! content, and using one of our best-selling ornaments to make a piece about checking your body, in line with CoppaFeel!'s advice.</div>
+    <div><b>The brief</b>A year-long partnership between Olivia's and CoppaFeel!, to help ensure breast cancer is diagnosed early, with £5 donated for every item sold from the exclusive collection.</div>
+    <div><b>My part</b>I was involved in the initial concept, how we could partner with CoppaFeel!, and how to create content around advocacy and informative messaging.</div>
+    <div><b>My ownership</b>I took ownership of the content, making sure we included CoppaFeel! content each month and that it stayed consistent across brand channels.<br><br>Painting part of the studio pink as a backdrop for CoppaFeel! content, and using one of our best-selling ornaments to make a piece about checking your body, in line with CoppaFeel!'s advice.</div>
   </div>
 </section>
 
@@ -712,12 +714,12 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
   <div class="film wide">
     <video data-src="assets/video/people-we-once-knew.mp4" data-poster="assets/video/posters/people.jpg?v=2" poster="assets/video/posters/people.jpg?v=2" preload="none" playsinline disablepictureinpicture aria-label="The People We Once Knew, my graduate film"></video>
     <button class="play" type="button" aria-label="Play The People We Once Knew with sound"></button>
-    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
   </div>
   <div class="facts">
-    <div><b>the film</b>The People We Once Knew is an exploration of grief, reflection and gratitude, and the existential questions that come from experiencing grief as a young adult.</div>
-    <div><b>expose19</b>This was my graduate film, selected for the EXPOSE19 showcase at Staffordshire University. My work was recognised for its raw, unapologetic portrayal of the unspoken thoughts a lot of us bear.</div>
-    <div><b>looking back</b>Years have passed since I worked on this project, but it still remains one that I am most proud of, and it will always remind me of my younger self and how important expression was for me in my more developmental years.</div>
+    <div><b>The film</b>The People We Once Knew is an exploration of grief, reflection and gratitude, and the existential questions that come from experiencing grief as a young adult.</div>
+    <div><b>EXPOSE19</b>This was my graduate film, selected for the EXPOSE19 showcase at Staffordshire University. My work was recognised for its raw, unapologetic portrayal of the unspoken thoughts a lot of us bear.</div>
+    <div><b>Looking back</b>Years have passed since I worked on this project, but it still remains one that I am most proud of, and it will always remind me of my younger self and how important expression was for me in my more developmental years.</div>
   </div>
 </section>
 
@@ -726,26 +728,26 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
   <div class="film wide sixteen">
     <video data-src="assets/video/olivia-bowen-interview.mp4" data-poster="assets/video/posters/olivia.jpg" poster="assets/video/posters/olivia.jpg" preload="none" playsinline disablepictureinpicture aria-label="Olivia Bowen podcast interview, filmed and edited by me"></video>
     <button class="play" type="button" aria-label="Play the Olivia Bowen podcast interview with sound"></button>
-    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
   </div>
   <div class="facts">
-    <div><b>my part</b>Setting up, making Olivia feel comfortable and easing her into the chat so the set up felt less daunting and the conversation stayed as organic as possible, recording live audio and video, editing and refining the footage and dialogue, making shorter form pieces from the long form YouTube video, and animating the branded intro.</div>
-    <div><b>the brief</b>Creating relatable content with a well-known content creator, to resonate with our Lovall audience.</div>
-    <div><b>the result</b>Of the podcasts we produced, the social versions of this video led to new customer engagement and higher organic performance.</div>
+    <div><b>My part</b>Setting up, making Olivia feel comfortable and easing her into the chat so the set up felt less daunting and the conversation stayed as organic as possible, recording live audio and video, editing and refining the footage and dialogue, making shorter form pieces from the long form YouTube video, and animating the branded intro.</div>
+    <div><b>The brief</b>Creating relatable content with a well-known content creator, to resonate with our Lovall audience.</div>
+    <div><b>The result</b>Of the podcasts we produced, the social versions of this video led to new customer engagement and higher organic performance.</div>
   </div>
 </section>
 
 <section class="brand grad more" id="more-podcast" aria-labelledby="more-pod-title">
   <h2 id="more-pod-title">More Podcast Content</h2>
   <div class="five">
-  <figure class="clip c1"><div class="print"><video data-src="assets/video/podcast/p1.mp4" data-poster="assets/video/podcast/posters/p1.jpg?v=2" poster="assets/video/podcast/posters/p1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short one"></video><button class="play" type="button" aria-label="Play podcast short one with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
-  <figure class="clip c2"><div class="print"><video data-src="assets/video/podcast/p2.mp4" data-poster="assets/video/podcast/posters/p2.jpg?v=3" poster="assets/video/podcast/posters/p2.jpg?v=3" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short two"></video><button class="play" type="button" aria-label="Play podcast short two with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
-  <figure class="clip c3"><div class="print"><video data-src="assets/video/podcast/p3.mp4" data-poster="assets/video/podcast/posters/p3.jpg?v=2" poster="assets/video/podcast/posters/p3.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short three"></video><button class="play" type="button" aria-label="Play podcast short three with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
-  <figure class="clip c4"><div class="print"><video data-src="assets/video/podcast/p4.mp4" data-poster="assets/video/podcast/posters/p4.jpg" poster="assets/video/podcast/posters/p4.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="winter leggings podcast clip"></video><button class="play" type="button" aria-label="Play winter leggings podcast clip with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
-  <figure class="clip c5"><div class="print"><video data-src="assets/video/podcast/p5.mp4" data-poster="assets/video/podcast/posters/p5.jpg?v=2" poster="assets/video/podcast/posters/p5.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast clip on AI"></video><button class="play" type="button" aria-label="Play podcast clip on AI with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure>
+  <figure class="clip c1"><div class="print"><video data-src="assets/video/podcast/p1.mp4" data-poster="assets/video/podcast/posters/p1.jpg?v=2" poster="assets/video/podcast/posters/p1.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short one"></video><button class="play" type="button" aria-label="Play podcast short one with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
+  <figure class="clip c2"><div class="print"><video data-src="assets/video/podcast/p2.mp4" data-poster="assets/video/podcast/posters/p2.jpg?v=3" poster="assets/video/podcast/posters/p2.jpg?v=3" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short two"></video><button class="play" type="button" aria-label="Play podcast short two with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
+  <figure class="clip c3"><div class="print"><video data-src="assets/video/podcast/p3.mp4" data-poster="assets/video/podcast/posters/p3.jpg?v=2" poster="assets/video/podcast/posters/p3.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast short three"></video><button class="play" type="button" aria-label="Play podcast short three with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
+  <figure class="clip c4"><div class="print"><video data-src="assets/video/podcast/p4.mp4" data-poster="assets/video/podcast/posters/p4.jpg" poster="assets/video/podcast/posters/p4.jpg" preload="none" playsinline muted disablepictureinpicture aria-label="winter leggings podcast clip"></video><button class="play" type="button" aria-label="Play winter leggings podcast clip with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
+  <figure class="clip c5"><div class="print"><video data-src="assets/video/podcast/p5.mp4" data-poster="assets/video/podcast/posters/p5.jpg?v=2" poster="assets/video/podcast/posters/p5.jpg?v=2" preload="none" playsinline muted disablepictureinpicture aria-label="podcast clip on AI"></video><button class="play" type="button" aria-label="Play podcast clip on AI with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure>
   </div>
   <div class="facts">
-    <div><b>ownership</b>We decided as a team to trial podcast content on our organic social channels for Lovall. My team trusted my skills in audio recording, video recording and editing enough to put me solely in charge of it, as my own project. They knew I understood what would resonate with our audience, and could turn that into authentic, funny and relatable lifestyle content.<br><br>I managed the equipment budget, helped set up a studio space in line with our brand aesthetic and was involved in the ideas for each piece and conversation. I would set up, help each guest feel comfortable on set and suggest different ways into a conversation if they didn't feel confident speaking into the mic. I then edited the long recordings into long-form videos, followed by short-form videos for Instagram and TikTok, and designed a fun, engaging title screen that felt relatable to our clothing brand.<br><br>We also travelled to meet influencers, including Jess Millichamp and Lauren Causer, to talk about relatable women's topics and the pressures of social media.</div>
+    <div><b>Ownership</b>We decided as a team to trial podcast content on our organic social channels for Lovall. My team trusted my skills in audio recording, video recording and editing enough to put me solely in charge of it, as my own project. They knew I understood what would resonate with our audience, and could turn that into authentic, funny and relatable lifestyle content.<br><br>I managed the equipment budget, helped set up a studio space in line with our brand aesthetic and was involved in the ideas for each piece and conversation. I would set up, help each guest feel comfortable on set and suggest different ways into a conversation if they didn't feel confident speaking into the mic. I then edited the long recordings into long-form videos, followed by short-form videos for Instagram and TikTok, and designed a fun, engaging title screen that felt relatable to our clothing brand.<br><br>We also travelled to meet influencers, including Jess Millichamp and Lauren Causer, to talk about relatable women's topics and the pressures of social media.</div>
   </div>
 </section>
 
@@ -754,12 +756,12 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
   <div class="film wide sixteen">
     <video data-src="assets/video/keep-on-keeping-on.mp4" data-poster="assets/video/posters/keep-on.jpg?v=2" poster="assets/video/posters/keep-on.jpg?v=2" preload="none" playsinline disablepictureinpicture aria-label="Keep On Keeping On"></video>
     <button class="play" type="button" aria-label="Play Keep On Keeping On with sound"></button>
-    <button class="snd" type="button" aria-label="Turn sound on or off">sound on</button>
+    <button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button>
   </div>
   <div class="facts">
-    <div><b>the film</b>I made this film in my early years of university, after my dad was diagnosed with multiple sclerosis. It is an experimental, documentary-style film of his thoughts at that time, as he dealt with memory fog and worried about losing precious memories of the past.</div>
-    <div><b>the process</b>We visited his hometown and childhood house, and I let my dad guide me through his memories. He also wanted to show me places he had spoken about, but I had never seen. I had no plan for the film to be a certain way. I just wanted to be there to listen, let him do the talking and centre the piece around his experience.</div>
-    <div><b>looking back</b>Experimenting during my university years let me try different styles of film and find my voice. I really enjoyed capturing raw moments and shaping the story in the edit.</div>
+    <div><b>The film</b>I made this film in my early years of university, after my dad was diagnosed with multiple sclerosis. It is an experimental, documentary-style film of his thoughts at that time, as he dealt with memory fog and worried about losing precious memories of the past.</div>
+    <div><b>The process</b>We visited his hometown and childhood house, and I let my dad guide me through his memories. He also wanted to show me places he had spoken about, but I had never seen. I had no plan for the film to be a certain way. I just wanted to be there to listen, let him do the talking and centre the piece around his experience.</div>
+    <div><b>Looking back</b>Experimenting during my university years let me try different styles of film and find my voice. I really enjoyed capturing raw moments and shaping the story in the edit.</div>
   </div>
 </section>
 
@@ -769,7 +771,7 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
     
     <div class="camp-row">
       <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
-      <div class="reel" tabindex="0" aria-label="Behind the scenes videos, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/bts/v5.mp4" data-poster="assets/video/bts/posters/v5.jpg?v=4" poster="assets/video/bts/posters/v5.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic courtside club"></video><button class="play" type="button" aria-label="Play mini mic courtside club with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v1.mp4" data-poster="assets/video/bts/posters/v1.jpg?v=4" poster="assets/video/bts/posters/v1.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes on the XR shoot"></video><button class="play" type="button" aria-label="Play behind the scenes on the XR shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v2.mp4" data-poster="assets/video/bts/posters/v2.jpg?v=4" poster="assets/video/bts/posters/v2.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic on set"></video><button class="play" type="button" aria-label="Play mini mic on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v3.mp4" data-poster="assets/video/bts/posters/v3.jpg?v=4" poster="assets/video/bts/posters/v3.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="courtside club, the women on set"></video><button class="play" type="button" aria-label="Play courtside club, the women on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v4.mp4" data-poster="assets/video/bts/posters/v4.jpg?v=4" poster="assets/video/bts/posters/v4.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="e-com shoot behind the scenes"></video><button class="play" type="button" aria-label="Play e-com shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v6.mp4" data-poster="assets/video/bts/posters/v6.jpg?v=4" poster="assets/video/bts/posters/v6.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="studio shoot behind the scenes"></video><button class="play" type="button" aria-label="Play studio shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v7.mp4" data-poster="assets/video/bts/posters/v7.jpg?v=4" poster="assets/video/bts/posters/v7.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes story"></video><button class="play" type="button" aria-label="Play behind the scenes story with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v9.mp4" data-poster="assets/video/bts/posters/v9.jpg?v=4" poster="assets/video/bts/posters/v9.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="brand event"></video><button class="play" type="button" aria-label="Play brand event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+      <div class="reel" tabindex="0" aria-label="Behind the scenes videos, scroll sideways"><figure class="clip "><div class="print"><video data-src="assets/video/bts/v5.mp4" data-poster="assets/video/bts/posters/v5.jpg?v=4" poster="assets/video/bts/posters/v5.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic courtside club"></video><button class="play" type="button" aria-label="Play mini mic courtside club with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v1.mp4" data-poster="assets/video/bts/posters/v1.jpg?v=4" poster="assets/video/bts/posters/v1.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes on the XR shoot"></video><button class="play" type="button" aria-label="Play behind the scenes on the XR shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v2.mp4" data-poster="assets/video/bts/posters/v2.jpg?v=4" poster="assets/video/bts/posters/v2.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="mini mic on set"></video><button class="play" type="button" aria-label="Play mini mic on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v3.mp4" data-poster="assets/video/bts/posters/v3.jpg?v=4" poster="assets/video/bts/posters/v3.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="courtside club, the women on set"></video><button class="play" type="button" aria-label="Play courtside club, the women on set with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v4.mp4" data-poster="assets/video/bts/posters/v4.jpg?v=4" poster="assets/video/bts/posters/v4.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="e-com shoot behind the scenes"></video><button class="play" type="button" aria-label="Play e-com shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v6.mp4" data-poster="assets/video/bts/posters/v6.jpg?v=4" poster="assets/video/bts/posters/v6.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="studio shoot behind the scenes"></video><button class="play" type="button" aria-label="Play studio shoot behind the scenes with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v7.mp4" data-poster="assets/video/bts/posters/v7.jpg?v=4" poster="assets/video/bts/posters/v7.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes story"></video><button class="play" type="button" aria-label="Play behind the scenes story with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/bts/v9.mp4" data-poster="assets/video/bts/posters/v9.jpg?v=4" poster="assets/video/bts/posters/v9.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="brand event"></video><button class="play" type="button" aria-label="Play brand event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     </div>
     <div class="mood">
       <img src="assets/bts/a.jpg?v=4" alt="Model in a burgundy Lovall sweatshirt and fur mittens" loading="lazy" style="grid-area: a; --area: a">
@@ -797,13 +799,13 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
 <section class="camps" id="curation" aria-label="Instagram visual curation">
   <article class="camp">
     <h2>Instagram visual curation</h2>
-    <p class="camp-line">grid planning for Eshi and Lovall.</p>
+    <p class="camp-line">Grid planning for Eshi and Lovall.</p>
     <div class="grids">
       <figure><img src="assets/curation/eshi-grid.jpg" alt="Eshi Instagram grid layout for summer" loading="lazy" width="1080" height="2270"><figcaption>Eshi</figcaption></figure>
       <figure><img src="assets/curation/lovall-grid.jpg" alt="Lovall Instagram grid layout" loading="lazy" width="1080" height="2403"><figcaption>Lovall</figcaption></figure>
     </div>
     <div class="cfacts one">
-      <div><b>ownership</b>For brands like Lovall and Eshi, the first impression on organic social matters, so it needs to feel premium, curated and aspirational. My role across both is to showcase each brand: not only what makes its products stand out, but the lifestyle that comes with it. In practice, I use my keen eye for detail and composition to create a first impression that draws people in.</div>
+      <div><b>Ownership</b>For brands like Lovall and Eshi, the first impression on organic social matters, so it needs to feel premium, curated and aspirational. My role across both is to showcase each brand: not only what makes its products stand out, but the lifestyle that comes with it. In practice, I use my keen eye for detail and composition to create a first impression that draws people in.</div>
     </div>
   </article>
 </section>
@@ -814,7 +816,7 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
     <p class="camp-line">A selection of videos I created during my time working for the brand.</p>
     <div class="camp-row">
       <div class="arrows"><button class="arrow prev" type="button" aria-label="Previous pieces" disabled>←</button><button class="arrow next" type="button" aria-label="Next pieces">→</button></div>
-      <div class="reel" tabindex="0" aria-label="Olivia's: more pieces, scroll sideways"><figure class="clip "><span class="tp">top performing ad for Olivia's</span><div class="print"><video data-src="assets/video/olivias/v17.mp4" data-poster="assets/video/olivias/posters/v17.jpg?v=4" poster="assets/video/olivias/posters/v17.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="home envy"></video><button class="play" type="button" aria-label="Play home envy with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div><figcaption>I was the sole creator of this project, which resulted in a significant return on ad spend for the brand.</figcaption></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v02.mp4" data-poster="assets/video/olivias/posters/v02.jpg?v=4" poster="assets/video/olivias/posters/v02.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="bank holiday ready"></video><button class="play" type="button" aria-label="Play bank holiday ready with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v05.mp4" data-poster="assets/video/olivias/posters/v05.jpg?v=4" poster="assets/video/olivias/posters/v05.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="muse collection event"></video><button class="play" type="button" aria-label="Play muse collection event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v15.mp4" data-poster="assets/video/olivias/posters/v15.jpg?v=4" poster="assets/video/olivias/posters/v15.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="cosy details"></video><button class="play" type="button" aria-label="Play cosy details with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v09.mp4" data-poster="assets/video/olivias/posters/v09.jpg?v=4" poster="assets/video/olivias/posters/v09.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="christmas"></video><button class="play" type="button" aria-label="Play christmas with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v16.mp4" data-poster="assets/video/olivias/posters/v16.jpg?v=4" poster="assets/video/olivias/posters/v16.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="lounge styling"></video><button class="play" type="button" aria-label="Play lounge styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v01.mp4" data-poster="assets/video/olivias/posters/v01.jpg?v=4" poster="assets/video/olivias/posters/v01.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes at a shoot"></video><button class="play" type="button" aria-label="Play behind the scenes at a shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v03.mp4" data-poster="assets/video/olivias/posters/v03.jpg?v=4" poster="assets/video/olivias/posters/v03.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="styling a guest bedroom"></video><button class="play" type="button" aria-label="Play styling a guest bedroom with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v04.mp4" data-poster="assets/video/olivias/posters/v04.jpg?v=4" poster="assets/video/olivias/posters/v04.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="table setting"></video><button class="play" type="button" aria-label="Play table setting with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v06.mp4" data-poster="assets/video/olivias/posters/v06.jpg?v=4" poster="assets/video/olivias/posters/v06.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="velvet chair styling"></video><button class="play" type="button" aria-label="Play velvet chair styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v07.mp4" data-poster="assets/video/olivias/posters/v07.jpg?v=4" poster="assets/video/olivias/posters/v07.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="create your nordic life"></video><button class="play" type="button" aria-label="Play create your nordic life with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v08.mp4" data-poster="assets/video/olivias/posters/v08.jpg?v=4" poster="assets/video/olivias/posters/v08.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="healthy home habits"></video><button class="play" type="button" aria-label="Play healthy home habits with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v10.mp4" data-poster="assets/video/olivias/posters/v10.jpg?v=4" poster="assets/video/olivias/posters/v10.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="tidy house, tidy mind"></video><button class="play" type="button" aria-label="Play tidy house, tidy mind with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v11.mp4" data-poster="assets/video/olivias/posters/v11.jpg?v=4" poster="assets/video/olivias/posters/v11.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="curve collection styling"></video><button class="play" type="button" aria-label="Play curve collection styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v12.mp4" data-poster="assets/video/olivias/posters/v12.jpg?v=4" poster="assets/video/olivias/posters/v12.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="sideboard styling"></video><button class="play" type="button" aria-label="Play sideboard styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v13.mp4" data-poster="assets/video/olivias/posters/v13.jpg?v=4" poster="assets/video/olivias/posters/v13.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="armchair styling"></video><button class="play" type="button" aria-label="Play armchair styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v14.mp4" data-poster="assets/video/olivias/posters/v14.jpg?v=4" poster="assets/video/olivias/posters/v14.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="garden sofa"></video><button class="play" type="button" aria-label="Play garden sofa with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">sound on</button></div></figure></div>
+      <div class="reel" tabindex="0" aria-label="Olivia's: more pieces, scroll sideways"><figure class="clip "><span class="tp">Top performing ad for Olivia's</span><div class="print"><video data-src="assets/video/olivias/v17.mp4" data-poster="assets/video/olivias/posters/v17.jpg?v=4" poster="assets/video/olivias/posters/v17.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="home envy"></video><button class="play" type="button" aria-label="Play home envy with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div><figcaption>I was the sole creator of this project, which resulted in a significant return on ad spend for the brand.</figcaption></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v02.mp4" data-poster="assets/video/olivias/posters/v02.jpg?v=4" poster="assets/video/olivias/posters/v02.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="bank holiday ready"></video><button class="play" type="button" aria-label="Play bank holiday ready with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v05.mp4" data-poster="assets/video/olivias/posters/v05.jpg?v=4" poster="assets/video/olivias/posters/v05.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="muse collection event"></video><button class="play" type="button" aria-label="Play muse collection event with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v15.mp4" data-poster="assets/video/olivias/posters/v15.jpg?v=4" poster="assets/video/olivias/posters/v15.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="cosy details"></video><button class="play" type="button" aria-label="Play cosy details with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v09.mp4" data-poster="assets/video/olivias/posters/v09.jpg?v=4" poster="assets/video/olivias/posters/v09.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="christmas"></video><button class="play" type="button" aria-label="Play christmas with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v16.mp4" data-poster="assets/video/olivias/posters/v16.jpg?v=4" poster="assets/video/olivias/posters/v16.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="lounge styling"></video><button class="play" type="button" aria-label="Play lounge styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v01.mp4" data-poster="assets/video/olivias/posters/v01.jpg?v=4" poster="assets/video/olivias/posters/v01.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="behind the scenes at a shoot"></video><button class="play" type="button" aria-label="Play behind the scenes at a shoot with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v03.mp4" data-poster="assets/video/olivias/posters/v03.jpg?v=4" poster="assets/video/olivias/posters/v03.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="styling a guest bedroom"></video><button class="play" type="button" aria-label="Play styling a guest bedroom with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v04.mp4" data-poster="assets/video/olivias/posters/v04.jpg?v=4" poster="assets/video/olivias/posters/v04.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="table setting"></video><button class="play" type="button" aria-label="Play table setting with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v06.mp4" data-poster="assets/video/olivias/posters/v06.jpg?v=4" poster="assets/video/olivias/posters/v06.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="velvet chair styling"></video><button class="play" type="button" aria-label="Play velvet chair styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v07.mp4" data-poster="assets/video/olivias/posters/v07.jpg?v=4" poster="assets/video/olivias/posters/v07.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="create your nordic life"></video><button class="play" type="button" aria-label="Play create your nordic life with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v08.mp4" data-poster="assets/video/olivias/posters/v08.jpg?v=4" poster="assets/video/olivias/posters/v08.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="healthy home habits"></video><button class="play" type="button" aria-label="Play healthy home habits with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v10.mp4" data-poster="assets/video/olivias/posters/v10.jpg?v=4" poster="assets/video/olivias/posters/v10.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="tidy house, tidy mind"></video><button class="play" type="button" aria-label="Play tidy house, tidy mind with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v11.mp4" data-poster="assets/video/olivias/posters/v11.jpg?v=4" poster="assets/video/olivias/posters/v11.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="curve collection styling"></video><button class="play" type="button" aria-label="Play curve collection styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v12.mp4" data-poster="assets/video/olivias/posters/v12.jpg?v=4" poster="assets/video/olivias/posters/v12.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="sideboard styling"></video><button class="play" type="button" aria-label="Play sideboard styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v13.mp4" data-poster="assets/video/olivias/posters/v13.jpg?v=4" poster="assets/video/olivias/posters/v13.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="armchair styling"></video><button class="play" type="button" aria-label="Play armchair styling with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure><figure class="clip "><div class="print"><video data-src="assets/video/olivias/v14.mp4" data-poster="assets/video/olivias/posters/v14.jpg?v=4" poster="assets/video/olivias/posters/v14.jpg?v=4" preload="none" playsinline muted disablepictureinpicture aria-label="garden sofa"></video><button class="play" type="button" aria-label="Play garden sofa with sound"></button><button class="snd" type="button" aria-label="Turn sound on or off">Sound on</button></div></figure></div>
     </div>
   </article>
 </section>
@@ -841,7 +843,7 @@ if (matchMedia('(max-width: 640px) and (pointer: coarse)').matches) document.doc
     <ul class="reach">
       <li><a href="mailto:laurosework@gmail.com">laurosework@gmail.com</a></li>
       <li><a href="https://www.linkedin.com/in/laurarosehyson/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a class="cta" href="assets/Laura-Hyson-CV.pdf" target="_blank" rel="noopener"><span>download my CV</span><svg class="loop" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="shade" d="M6 7Q60 5 193 5.6L194 49.6Q120 52.8 6.6 51Q5.4 30 6 7Z"/><path class="line" d="M4.6 6.2Q60 3.4 194.2 4.1L195.6 50.6Q120 54.4 5.3 52.4Q3.7 30 4.3 4.6L17 5.4"/></svg></a></li>
+      <li><a class="cta" href="assets/Laura-Hyson-CV.pdf" target="_blank" rel="noopener"><span>Download my CV</span><svg class="loop" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="shade" d="M6 7Q60 5 193 5.6L194 49.6Q120 52.8 6.6 51Q5.4 30 6 7Z"/><path class="line" d="M4.6 6.2Q60 3.4 194.2 4.1L195.6 50.6Q120 54.4 5.3 52.4Q3.7 30 4.3 4.6L17 5.4"/></svg></a></li>
     </ul>
   </article>
 </section>
@@ -865,7 +867,7 @@ document.querySelectorAll('.film').forEach(f => {
   const bar = document.createElement('input');
   bar.type = 'range'; bar.className = 'scrub'; bar.min = 0; bar.max = 1000; bar.step = 1; bar.value = 0; bar.setAttribute('aria-label', 'Scrub the film');
   f.appendChild(bar);
-  const label = () => { snd.textContent = v.muted ? 'sound off' : 'sound on'; };
+  const label = () => { snd.textContent = v.muted ? 'Sound off' : 'Sound on'; };
   const paint = () => { const p = Math.min(Math.max(v.currentTime / Math.max(v.duration || 0, .01), 0), 1); bar.value = p * 1000; bar.style.setProperty('--p', p * 100 + '%'); };
   let dragging = false;
   play.addEventListener('click', () => {
@@ -960,7 +962,7 @@ document.addEventListener('play', e => { document.querySelectorAll('video').forE
   const stopOthers = keep => vids.forEach(v => { if (v !== keep) { v.pause(); v.muted = true; } });
   clips.forEach(c => {
     const v = c.querySelector('video'), play = c.querySelector('.play'), snd = c.querySelector('.snd');
-    const label = () => { snd.textContent = v.muted ? 'sound off' : 'sound on'; };
+    const label = () => { snd.textContent = v.muted ? 'Sound off' : 'Sound on'; };
     play.addEventListener('click', () => {
       if (!v.paused) { v.pause(); return; }
       stopOthers(v);
@@ -1007,7 +1009,7 @@ document.querySelectorAll('.camp-row').forEach(w => {
     if (!els.length) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'more-btn';
-    const set = open => { b.setAttribute('aria-expanded', open); b.textContent = open ? 'close −' : label + ' +'; els.forEach(e => e.classList.toggle('shut', !open)); };
+    const set = open => { b.setAttribute('aria-expanded', open); b.textContent = open ? 'Close −' : label + ' +'; els.forEach(e => e.classList.toggle('shut', !open)); };
     els[0].before(b);
     els.forEach(e => { e.id ||= 'more-' + (++n); });
     b.setAttribute('aria-controls', els.map(e => e.id).join(' '));
@@ -1016,9 +1018,9 @@ document.querySelectorAll('.camp-row').forEach(w => {
     /* only the element right after the button is caught by the CSS, so wrap several */
     if (els.length > 1) { const w = document.createElement('div'); b.after(w); els.forEach(e => { w.append(e); e.classList.remove('shut'); }); w.id = 'more-' + (++n); b.setAttribute('aria-controls', w.id); w.className = 'shut'; els.splice(0, els.length, w); }
   };
-  document.querySelectorAll('.facts, .cfacts').forEach(e => tuck([e], 'read more'));
-  document.querySelectorAll('figcaption .why').forEach(e => tuck([e], 'why it worked'));
-  tuck([...document.querySelectorAll('.about-me p')].slice(1), 'more about me');
+  document.querySelectorAll('.facts, .cfacts').forEach(e => tuck([e], 'Read more'));
+  document.querySelectorAll('figcaption .why').forEach(e => tuck([e], 'Why it worked'));
+  tuck([...document.querySelectorAll('.about-me p')].slice(1), 'More about me');
 })();
 </script>
 </body>
